@@ -74,6 +74,11 @@
             <!-- 3D-МОДЕЛЬ ШРЕКА -->
             <div class="hero-character">
 
+                <div class="shrek-prompt">
+                    <span>ЭЙ! ТЫ! ДА, ТЫ!</span>
+                    <small>НУ-КА, НАЖМИ НА МЕНЯ!</small>
+                </div>
+
                 <model-viewer
                     id="shrekModel"
                     src="images/Shrek.glb"
@@ -96,12 +101,82 @@
         </section>
 
 
+        
         <!-- ДОСЬЕ ШРЕКА -->
-        <section class="section" id="dossier">
+        <section class="section dossier" id="dossier">
 
-            <h2>ЛИЧНОЕ ДЕЛО</h2>
+            <h2 class="dossier-title">ДОСЬЕ: ШРЕК</h2>
+
+            <div class="dossier-board">
+                        <img
+            class="dossier-stamp"
+            src="images/osobo-opasen.png"
+            alt="Печать «Особо опасен»"
+        >
+
+                
+                <!-- Деревянная основа -->
+                <img
+                    class="dossier-board-image"
+                    src="images/dossier-board.png"
+                    alt="Деревянная доска с пергаментом"
+                >
+
+                <!-- Фотография Шрека -->
+                <div class="dossier-photo">
+                    <div class="shrek-portrait-wrap">
+                        <img src="images/shrek-portrait.png" alt="Портрет Шрека">
+
+                        <span class="shrek-eye left-eye">
+                            <span class="shrek-pupil"></span>
+                        </span>
+
+                        <span class="shrek-eye right-eye">
+                            <span class="shrek-pupil"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Информация на пергаменте -->
+
+                <div class="dossier-details">
+
+                    <h3>ЛИЧНОЕ ДЕЛО</h3>
+
+                    <p>Имя: Шрек</p>
+                    <p>Вид: Огр</p>
+                    <p>Место жительства: Болото</p>
+                    <p>Характер: Ворчливый, упрямый</p>
+                    <p>Любимая еда: Лук</p>
+                    <p>Особые приметы:</p>
+                    <p>Зелёная кожа, внушительный вид</p>
+
+                    <div class="dossier-stat">
+                        <div class="dossier-stat-label">
+                            <span>СИЛА</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="dossier-stat-track">
+                            <div class="dossier-stat-fill strength"></div>
+                        </div>
+                    </div>
+
+                    <div class="dossier-stat">
+                        <div class="dossier-stat-label">
+                            <span>ВОРЧЛИВОСТЬ</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="dossier-stat-track">
+                            <div class="dossier-stat-fill grumpiness"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
 
         </section>
+
 
 
         <!-- ПРАВИЛА БОЛОТА -->

@@ -128,6 +128,7 @@ body {
 
 /* =====================================
    4. ТЕКСТ НА ГЛАВНОМ ЭКРАНЕ
+
 ===================================== */
 
 .hero-content {
@@ -182,7 +183,7 @@ body {
     height: 680px;
 
     z-index: 3;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .hero-character model-viewer {
@@ -434,9 +435,7 @@ body.light-theme .hero-intro {
 /* Плавное изменение фона */
 
 body.light-theme .warning-sign {
-    box-shadow:
-        0 5px 10px rgba(73, 51, 35, 0.3),
-        inset 0 2px 5px #A17A4D;
+    box-shadow: none;
 }
 /* Убираем полоску загрузки 3D-модели */
 
@@ -446,4 +445,332 @@ model-viewer::part(default-progress-bar) {
 
 model-viewer::part(default-progress-mask) {
     display: none;
+}
+
+/* ПОДСКАЗКА НАД ШРЕКОМ */
+
+.shrek-prompt {
+    position: absolute;
+    top: -70px;
+    right: 180px;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    padding: 16px 24px;
+
+    background: #E9E1C9;
+    color: #493323;
+
+    border: 3px solid #493323;
+    border-radius: 22px;
+
+    transform: rotate(-3deg);
+
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.3);
+
+    animation: prompt-float 2.5s ease-in-out infinite;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+.shrek-prompt:hover {
+    box-shadow: 0 0 18px rgba(214, 169, 77, 0.65);
+    transform: translateY(-4px) rotate(-3deg);
+}
+
+.shrek-prompt span {
+    font-family: 'Ruslan Display', cursive;
+    font-size: 23px;
+}
+
+.shrek-prompt small {
+    font-family: 'Roboto Slab', serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@keyframes prompt-float {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(-3deg);
+    }
+}
+
+/* ПАДЕНИЕ ТАБЛИЧКИ ПОСЛЕ ПЕРВОГО НАЖАТИЯ */
+
+.warning-sign {
+    transform-origin: 50% 0%;
+}
+
+.warning-sign.fallen {
+    animation: sign-fall 1s ease-in-out forwards;
+}
+
+@keyframes sign-fall {
+
+    0% {
+        transform: rotate(-2deg);
+    }
+
+    35% {
+        transform: rotate(12deg);
+    }
+
+    55% {
+        transform: rotate(7deg);
+    }
+
+    75% {
+        transform: rotate(17deg);
+    }
+
+    100% {
+        transform: rotate(14deg);
+    }
+
+}
+
+
+/* ==============================
+   ДОСЬЕ ШРЕКА
+============================== */
+
+.dossier {
+    padding: 55px 30px 70px;
+    background: #263D25;
+    overflow: hidden;
+}
+
+.dossier-title {
+    text-align: center;
+    font-family: 'Ruslan Display', cursive;
+    font-size: 34px;
+    color: #E9E1C9;
+    margin: 0 0 25px;
+}
+
+.dossier-board {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.dossier-board-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Место под фотографию */
+
+
+.dossier-photo {
+    position: absolute;
+    left: 12%;
+    top: 16%;
+    width: 25%;
+    height: 66%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shrek-portrait-wrap {
+    position: relative;
+    width: 75%;
+    height: 85%;
+}
+
+.shrek-portrait-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: sepia(25%) contrast(1.05);
+}
+
+.shrek-eye {
+    position: absolute;
+    width: 5%;
+    height: 2.5%;
+    border-radius: 50%;
+    z-index: 10;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.left-eye {
+    left: 32%;
+    top: 13.5%;
+}
+
+.right-eye {
+    left: 41.5%;
+    top: 10.5%;
+}
+
+.shrek-pupil {
+    position: absolute;
+    width: 28%;
+    height: 60%;
+    background: #17120d;
+    border-radius: 50%;
+    left: 36%;
+    top: 20%;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.8);
+    transition: transform 0.12s ease-out;
+}
+
+/* Информация на пергаменте */
+
+.dossier-details {
+    position: absolute;
+    left: 44%;
+    top: 15%;
+    width: 39%;
+    color: #493323;
+    font-family: 'Roboto Slab', serif;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.dossier-details h3 {
+    font-family: 'Ruslan Display', cursive;
+    font-size: 25px;
+    text-align: center;
+    margin: 0 0 5px;
+    color: #493323;
+}
+
+.dossier-details p {
+    margin: 0;
+}
+
+/* Шкалы характеристик */
+
+.dossier-stat {
+    margin-top: 5px;
+}
+
+.dossier-stat-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.dossier-stat-track {
+    width: 100%;
+    height: 9px;
+    background: #493323;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.dossier-stat-fill {
+    height: 100%;
+    background: #647A3E;
+    border-radius: 10px;
+}
+
+.dossier-stat-fill.strength {
+    width: 95%;
+}
+
+.dossier-stat-fill.grumpiness {
+    width: 90%;
+}
+
+.dossier-stamp {
+    position: absolute;
+    top: 15%;
+    right: 3%;
+    width: 9%;
+    height: auto;
+    z-index: 5;
+    transform: rotate(-12deg);
+    opacity: 0;
+}
+
+/* Адаптация для планшетов */
+
+@media (max-width: 900px) {
+    .dossier-details {
+        font-size: 12px;
+    }
+
+    .dossier-details h3 {
+        font-size: 19px;
+    }
+
+    .dossier-stat-label {
+        font-size: 10px;
+    }
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+    .dossier {
+        padding: 35px 10px 45px;
+    }
+
+    .dossier-title {
+        font-size: 27px;
+    }
+
+    .dossier-details {
+        font-size: 7px;
+        line-height: 1.5;
+    }
+
+    .dossier-details h3 {
+        font-size: 11px;
+    }
+
+    .dossier-stat-label {
+        font-size: 6px;
+    }
+
+    .dossier-stat-track {
+        height: 4px;
+    }
+
+    .dossier-stat {
+        margin-top: 2px;
+    }
+}
+
+@keyframes stampDrop {
+    0% {
+        opacity: 0;
+        transform: translateY(-180px) rotate(25deg) scale(1.4);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(8px) rotate(-16deg) scale(0.9);
+    }
+
+    82% {
+        transform: translateY(-5px) rotate(-9deg) scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(-12deg) scale(1);
+    }
+}
+.dossier-stamp.stamp-visible {
+    animation: stampDrop 0.8s ease-out forwards;
 }
