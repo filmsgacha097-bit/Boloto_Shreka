@@ -1,0 +1,449 @@
+/* =====================================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    background-color: #263D25;
+    color: #E9E1C9;
+    font-family: 'Roboto Slab', serif;
+    overflow-x: hidden;
+}
+
+
+/* =====================================
+   2. ШАПКА САЙТА
+===================================== */
+
+.header {
+    width: 100%;
+    min-height: 72px;
+    padding: 0 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background-color: #203B24;
+
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    color: #E9E1C9;
+    font-family: 'Ruslan Display', cursive;
+    font-size: 27px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.navigation a {
+    color: #E9E1C9;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #FFD45C;
+    text-shadow:
+        0 0 5px #FFD45C,
+        0 0 12px rgba(255, 212, 92, 0.7);
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #647A3E;
+    color: #E9E1C9;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(-20deg);
+}
+
+
+/* =====================================
+   3. ГЛАВНЫЙ ЭКРАН
+===================================== */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    height: 700px;
+
+    overflow: visible;
+
+    background-color: #52633A;
+}
+
+
+/* ФОН БОЛОТА */
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("images/swamp.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+
+/* =====================================
+   4. ТЕКСТ НА ГЛАВНОМ ЭКРАНЕ
+===================================== */
+
+.hero-content {
+    position: absolute;
+
+    left: 38px;
+    top: 110px;
+
+    width: 680px;
+    max-width: 65%;
+
+    z-index: 2;
+}
+
+.hero-intro {
+    max-width: 500px;
+
+    color: #E9E1C9;
+    font-size: 21px;
+    line-height: 1.6;
+
+    margin-bottom: 28px;
+
+    text-shadow: 2px 3px 5px #263D25;
+}
+
+.hero h1 {
+    width: 680px;
+    max-width: 100%;
+    white-space: nowrap;
+
+    color: #F0E8CE;
+    font-family: 'Ruslan Display', cursive;
+    font-size: 64px;
+    line-height: 1.15;
+
+    text-shadow: 3px 4px 6px #263D25;
+}
+
+
+/* =====================================
+   5. 3D-МОДЕЛЬ ШРЕКА
+===================================== */
+
+.hero-character {
+    position: absolute;
+
+    right: 0px;
+    bottom: -160px;
+
+    width: 540px;
+    height: 680px;
+
+    z-index: 3;
+    overflow: hidden;
+}
+
+.hero-character model-viewer {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background: transparent;
+}
+
+
+/* =====================================
+   6. ТАБЛИЧКА «НЕ ВХОДИТЬ»
+===================================== */
+
+.warning-sign {
+    position: absolute;
+    left: 35px;
+    bottom: -100px;
+
+    width: 550px;
+    z-index: 5;
+
+    transform: rotate(-2deg);
+}
+
+.warning-sign img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.warning-sign span {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+    text-align: center;
+
+    color: #E9E1C9;
+    font-family: 'Ruslan Display', cursive;
+    font-size: 36px;
+    white-space: nowrap;
+
+    text-shadow:
+        2px 3px 4px #241C16,
+        0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =====================================
+7. ОСТАЛЬНЫЕ РАЗДЕЛЫ
+===================================== */
+
+.section {
+    min-height: 400px;
+    padding: 90px 40px;
+
+    background-color: #263D25;
+    text-align: center;
+}
+
+.section h2 {
+    color: #D6A94D;
+
+    font-family: 'Ruslan Display', cursive;
+    font-size: 40px;
+}
+
+
+/* =====================================
+   8. ПЛАНШЕТНАЯ АДАПТАЦИЯ
+===================================== */
+
+@media (max-width: 900px) {
+
+    .header {
+        padding: 0 20px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .navigation {
+        gap: 18px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+    }
+
+    .hero-content {
+        left: 25px;
+        width: 55%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-character {
+        width: 360px;
+        right: -15px;
+    }
+
+    .warning-sign {
+        left: 35px;
+    }
+}
+
+
+/* =====================================
+   9. МОБИЛЬНАЯ АДАПТАЦИЯ
+===================================== */
+
+@media (max-width: 600px) {
+
+    .header {
+        min-height: 65px;
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .navigation {
+        display: none;
+    }
+
+    .hero {
+        height: 650px;
+    }
+
+    .hero-content {
+        left: 20px;
+        top: 55px;
+
+        width: calc(100% - 40px);
+        max-width: none;
+    }
+
+    .hero-intro {
+        font-size: 13px;
+        max-width: 320px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-character {
+        width: 300px;
+        height: 390px;
+
+        right: -20px;
+        bottom: -30px;
+    }
+
+    .warning-sign {
+        left: 15px;
+        bottom: 15px;
+
+        width: 220px;
+        min-height: 60px;
+    }
+
+    .warning-sign span {
+        font-size: 21px;
+    }
+
+    .section {
+        padding: 65px 20px;
+    }
+
+    .section h2 {
+        font-size: 30px;
+    }
+}
+/* =====================================
+   10. ПЕРЕКЛЮЧЕНИЕ СВЕТЛОЙ ТЕМЫ
+===================================== */
+
+body,
+.header,
+.section,
+.theme-toggle {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+/* Светлая тема */
+
+body.light-theme {
+    background-color: #D8C69A;
+    color: #493323;
+}
+
+body.light-theme .header {
+    background-color: #E9E1C9;
+}
+
+body.light-theme .logo {
+    color: #493323;
+}
+
+body.light-theme .navigation a {
+    color: #493323;
+}
+
+body.light-theme .navigation a:hover {
+    color: #B8860B;
+    text-shadow:
+        0 0 5px #D6A94D,
+        0 0 12px rgba(214, 169, 77, 0.6);
+}
+
+body.light-theme .theme-toggle {
+    background-color: #D6A94D;
+    color: #493323;
+}
+
+body.light-theme .section {
+    background-color: #D8C69A;
+    color: #493323;
+}
+
+body.light-theme .section h2 {
+    color: #493323;
+}
+
+/* Главный экран */
+
+body.light-theme .hero {
+    background-color: #D8C69A;
+}
+
+body.light-theme .hero-intro {
+    color: #FFF4D8;
+}
+
+/* Плавное изменение фона */
+
+body.light-theme .warning-sign {
+    box-shadow:
+        0 5px 10px rgba(73, 51, 35, 0.3),
+        inset 0 2px 5px #A17A4D;
+}
+/* Убираем полоску загрузки 3D-модели */
+
+model-viewer::part(default-progress-bar) {
+    display: none;
+}
+
+model-viewer::part(default-progress-mask) {
+    display: none;
+}

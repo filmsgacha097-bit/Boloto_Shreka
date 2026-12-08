@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Болото Шрека</title>
+
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600;700&family=Ruslan+Display&display=swap" rel="stylesheet">
+
+    <!-- Подключение CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Подключение 3D-модели -->
+    <script type="module"
+        src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js">
+    </script>
+</head>
+
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="header">
+
+        <a href="#home" class="logo">
+            БОЛОТО ШРЕКА
+        </a>
+
+        <nav class="navigation">
+            <a href="#home">Главная</a>
+            <a href="#dossier">Досье</a>
+            <a href="#rules">Правила</a>
+            <a href="#inhabitants">Обитатели</a>
+            <a href="#cinema">Кино</a>
+            <a href="#message">Послание</a>
+        </nav>
+
+        <button class="theme-toggle" id="themeToggle"
+            aria-label="Переключить тему">
+            ☾
+        </button>
+
+    </header>
+
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-background"></div>
+
+            <!-- ТЕКСТ СЛЕВА -->
+            <div class="hero-content">
+
+                <p class="hero-intro">
+                    Здесь живёт огр. Он любит тишину, грязь и своё
+                    болото. Незваным гостям вход воспрещён!
+                </p>
+
+                <h1>
+                    ДОБРО ПОЖАЛОВАТЬ<br>
+                    В МОЁ БОЛОТО!
+                </h1>
+
+            </div>
+
+
+            <!-- 3D-МОДЕЛЬ ШРЕКА -->
+            <div class="hero-character">
+
+                <model-viewer
+                    id="shrekModel"
+                    src="images/Shrek.glb"
+                    alt="Шрек"
+                    orientation="0deg 0deg 180deg"
+                    shadow-intensity="1"
+                    interaction-prompt="none"
+                    loading="eager"
+                </model-viewer>
+
+            </div>
+
+
+            <!-- ДЕРЕВЯННАЯ ТАБЛИЧКА -->
+            <div class="warning-sign">
+                <img src="images/sign.png" alt="Табличка НЕ ВХОДИТЬ">
+                <span>НЕ ВХОДИТЬ!</span>
+            </div>
+
+        </section>
+
+
+        <!-- ДОСЬЕ ШРЕКА -->
+        <section class="section" id="dossier">
+
+            <h2>ЛИЧНОЕ ДЕЛО</h2>
+
+        </section>
+
+
+        <!-- ПРАВИЛА БОЛОТА -->
+        <section class="section" id="rules">
+
+            <h2>ПРАВИЛА БОЛОТА</h2>
+
+        </section>
+
+
+        <!-- ОБИТАТЕЛИ БОЛОТА -->
+        <section class="section" id="inhabitants">
+
+            <h2>ОБИТАТЕЛИ БОЛОТА</h2>
+
+        </section>
+
+
+        <!-- БОЛОТНОЕ КИНО -->
+        <section class="section" id="cinema">
+
+            <h2>БОЛОТНОЕ КИНО</h2>
+
+        </section>
+
+
+        <!-- ПОСЛАНИЕ ШРЕКУ -->
+        <section class="section" id="message">
+
+            <h2>ПОЧТА ШРЕКА</h2>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
