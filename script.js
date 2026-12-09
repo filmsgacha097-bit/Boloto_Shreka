@@ -229,3 +229,31 @@ if (shrekHero && shrekDossier && shrekPupils.length) {
         }
     });
 }
+
+// Фонарик в разделе правил болота
+const rulesSection = document.querySelector('.rules');
+
+if (rulesSection) {
+    // Устанавливаем радиус фонарика через CSS-переменную, чтобы можно было менять
+    rulesSection.style.setProperty('--radius', '220px');
+
+    rulesSection.addEventListener('pointermove', (event) => {
+        const rect = rulesSection.getBoundingClientRect();
+
+        rulesSection.style.setProperty(
+            '--light-x',
+            `${event.clientX - rect.left}px`
+        );
+
+        rulesSection.style.setProperty(
+            '--light-y',
+            `${event.clientY - rect.top}px`
+        );
+    });
+
+    // Когда мышка уходит, убираем фонарик в угол
+    rulesSection.addEventListener('pointerleave', () => {
+        rulesSection.style.setProperty('--light-x', '-1000px');
+        rulesSection.style.setProperty('--light-y', '-1000px');
+    });
+}

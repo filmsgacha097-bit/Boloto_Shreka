@@ -774,3 +774,459 @@ model-viewer::part(default-progress-mask) {
 .dossier-stamp.stamp-visible {
     animation: stampDrop 0.8s ease-out forwards;
 }
+
+/* =========================
+   ПРАВИЛА БОЛОТА
+========================= */
+
+.rules {
+    padding: 70px 30px 90px;
+    background: #263D25;
+    overflow: hidden;
+}
+
+.rules-title {
+    text-align: center;
+    font-family: 'Ruslan Display', cursive;
+    font-size: 36px;
+    color: #E9E1C9;
+    margin: 0 0 50px;
+}
+
+.rules-signs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.rule-sign {
+    width: 30%;
+    height: 250px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.rule-sign-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.rule-sign-front,
+.rule-sign-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+
+    background:
+        linear-gradient(135deg, #76502F, #493323 55%, #65452B);
+
+    border: 8px solid #392719;
+    border-radius: 8px;
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.5),
+        inset 0 0 15px rgba(0, 0, 0, 0.4);
+
+    color: #E9E1C9;
+    backface-visibility: hidden;
+}
+
+.rule-sign-front::before,
+.rule-sign-back::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(216, 198, 154, 0.3);
+    pointer-events: none;
+}
+
+.rule-sign-front span {
+    color: #D6A94D;
+    font-family: 'Ruslan Display', cursive;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.rule-sign-front h3,
+.rule-sign-back h3 {
+    font-family: 'Ruslan Display', cursive;
+    font-size: 23px;
+    margin: 0 0 15px;
+}
+
+.rule-sign-front small {
+    font-family: 'Roboto Slab', serif;
+    color: #D8C69A;
+}
+
+.rule-sign-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #493323, #302318);
+}
+
+.rule-sign-back p {
+    font-family: 'Roboto Slab', serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #D8C69A;
+}
+/* УКАЗАТЕЛЬ ПРАВИЛ БОЛОТА */
+
+.rules-signpost {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+.rules-pole {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.rules-arrow-position {
+    position: absolute;
+    top: 17%;
+    left: 46%;
+    width: 65%;
+    transform: none;
+}
+
+.rule-sign {
+    width: 100%;
+    height: 150px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.rule-sign-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: 48% 50%;
+    transition: transform 0.8s ease;
+}
+
+.rule-sign.flipped .rule-sign-inner {
+    transform: rotateY(180deg);
+}
+
+.rule-sign-front,
+.rule-sign-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+}
+
+.rule-sign-front img,
+.rule-sign-back img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.rule-sign-front span,
+.rule-sign-back span {
+    position: relative;
+    z-index: 2;
+    width: 65%;
+    text-align: center;
+    font-family: 'Ruslan Display', cursive;
+    font-size: 22px;
+    color: #E9E1C9;
+    text-shadow: 2px 2px 4px #25180F;
+}
+
+.rule-sign-back {
+    transform: rotateY(180deg);
+}
+/* Убираем старое оформление карточек */
+
+.rule-sign-front,
+.rule-sign-back {
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+}
+
+.rule-sign-front::before,
+.rule-sign-back::before {
+    display: none;
+}
+
+/* Слои раздела правил */
+.rules {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    /* Твой градиент, который создает нужный фон */
+    background: linear-gradient(
+        to bottom,
+        #263D25 0%,
+        #172619 22%,
+        #101910 50%,
+        #172619 78%,
+        #263D25 100%
+    );
+}
+
+/* Слой тьмы с фонариком */
+.rules::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none; 
+    
+    /* Вместо глухого черного используем очень темный цвет болота */
+    background: #050a06; 
+
+    /* Делаем маску с двумя градиентами, наложенными друг на друга */
+    /* 1. Линейный градиент (для мягкого верха и низа) */
+    /* 2. Радиальный градиент (наш фонарик) */
+    -webkit-mask-image: 
+        linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%),
+        radial-gradient(
+            circle 220px at var(--light-x, -500px) var(--light-y, -500px),
+            transparent 0%,
+            rgba(0, 0, 0, 0.5) 40%,
+            black 70%
+        );
+    
+    mask-image: 
+        linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%),
+        radial-gradient(
+            circle 220px at var(--light-x, -500px) var(--light-y, -500px),
+            transparent 0%,
+            rgba(0, 0, 0, 0.5) 40%,
+            black 70%
+        );
+
+    /* Это заставляет градиенты работать в паре (вырезаем пересечение) */
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+/* Нижняя стрелка смотрит в противоположную сторону */
+.bottom-arrow .rule-sign-front img,
+.bottom-arrow .rule-sign-back img {
+    transform: scaleX(-1);
+}
+.middle-arrow-left .rule-sign-front img,
+.middle-arrow-left .rule-sign-back img {
+    transform: scaleX(-1);
+}
+/* Контейнер стрелок */
+.rules-arrow-position {
+    position: absolute;
+    top: 17%;
+    left: 46%;
+    width: 65%;
+    height: 75%;
+}
+
+/* Общие настройки стрелок */
+.rules-arrow-position .rule-sign {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 150px;
+}
+
+/* Верхняя — вправо */
+.top-arrow {
+    top: 0;
+}
+
+/* Средняя — влево */
+.middle-arrow-left {
+    top: 29%;
+}
+
+/* Нижняя — вправо */
+.middle-arrow {
+    top: 58%;
+}
+
+/* Разворот средней стрелки */
+.middle-arrow-left .rule-sign-front img,
+.middle-arrow-left .rule-sign-back img {
+    transform: scaleX(-1);
+}
+/* Средняя стрелка — с левой стороны столба */
+.middle-arrow-left {
+    left: -100%;
+    top: 29%;
+}
+
+/* Направляем её остриём влево */
+.middle-arrow-left .rule-sign-front img,
+.middle-arrow-left .rule-sign-back img {
+    transform: scaleX(-1);
+}
+/* Средняя стрелка: крепление к столбу справа */
+.rules-arrow-position .middle-arrow-left {
+    left: -75%;
+    top: 29%;
+}
+
+/* Острие направлено влево */
+.rules-arrow-position .middle-arrow-left .rule-sign-front img,
+.rules-arrow-position .middle-arrow-left .rule-sign-back img {
+    transform: scaleX(-1);
+}
+.top-arrow {
+    left: -50px;
+}
+
+.middle-arrow {
+    left: -50px;
+}
+.rules-arrow-position .top-arrow {
+    left: -50px;
+}
+
+.rules-arrow-position .middle-arrow {
+    left: -50px;
+}
+.butterfly {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+}
+
+.butterfly img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* Контейнер бабочек */
+.butterflies {
+    position: absolute;
+    inset: -10% -15%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* Общий вид бабочек */
+.butterfly {
+    position: absolute;
+    display: block;
+}
+
+.butterfly img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Разные размеры и начальные позиции */
+.butterfly-1 {
+    width: 32px;
+    height: 32px;
+    left: 12%;
+    top: 35%;
+    animation: butterflyFly1 7s ease-in-out infinite;
+}
+
+.butterfly-2 {
+    width: 39px;
+    height: 39px;
+    left: 75%;
+    top: 25%;
+    animation: butterflyFly2 9s ease-in-out infinite;
+}
+
+.butterfly-3 {
+    width: 28px;
+    height: 28px;
+    left: 20%;
+    top: 75%;
+    animation: butterflyFly3 8s ease-in-out infinite;
+}
+
+.butterfly-4 {
+    width: 35px;
+    height: 35px;
+    left: 82%;
+    top: 65%;
+    animation: butterflyFly4 10s ease-in-out infinite;
+}
+/* Маленькие фонарики бабочек */
+.butterfly {
+    isolation: isolate;
+}
+
+.butterfly-glow {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -20%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 224, 135, 0.38) 0%,
+        rgba(255, 205, 95, 0.2) 35%,
+        rgba(255, 190, 65, 0.07) 60%,
+        transparent 75%
+    );
+    filter: blur(5px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.butterfly img {
+    position: relative;
+    z-index: 1;
+}
+
+/* Траектории полёта */
+@keyframes butterflyFly1 {
+    0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+    25% { transform: translate(35px, -25px) rotate(12deg); }
+    50% { transform: translate(65px, 5px) rotate(-5deg); }
+    75% { transform: translate(20px, 30px) rotate(10deg); }
+}
+
+@keyframes butterflyFly2 {
+    0%, 100% { transform: translate(0, 0) rotate(8deg); }
+    25% { transform: translate(-40px, 30px) rotate(-12deg); }
+    50% { transform: translate(-65px, -15px) rotate(5deg); }
+    75% { transform: translate(-20px, -35px) rotate(-8deg); }
+}
+
+@keyframes butterflyFly3 {
+    0%, 100% { transform: translate(0, 0) rotate(5deg); }
+    30% { transform: translate(45px, -30px) rotate(-10deg); }
+    60% { transform: translate(20px, -55px) rotate(12deg); }
+}
+
+@keyframes butterflyFly4 {
+    0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+    30% { transform: translate(-35px, -40px) rotate(10deg); }
+    60% { transform: translate(-55px, 10px) rotate(-12deg); }
+}

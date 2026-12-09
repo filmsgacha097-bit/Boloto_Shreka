@@ -177,17 +177,96 @@
 
         </section>
 
-
-
         <!-- ПРАВИЛА БОЛОТА -->
-        <section class="section" id="rules">
+    <section class="section rules" id="rules">
 
-            <h2>ПРАВИЛА БОЛОТА</h2>
+        <h2 class="rules-title">ПРАВИЛА МОЕГО БОЛОТА</h2>
+        <div class="rules-signpost">
 
-        </section>
+            <!-- Основа указателя -->
+            <img
+                class="rules-pole"
+                src="images/rules-pole.png"
+                alt="Деревянный столб на болоте"
+            >
+            <!-- Летающие бабочки с фонариками -->
+        <div class="butterflies">
+
+            <div class="butterfly butterfly-1">
+                <span class="butterfly-glow"></span>
+                <img src="images/butterfly.gif" alt="">
+            </div>
+
+            <div class="butterfly butterfly-2">
+                <span class="butterfly-glow"></span>
+                <img src="images/butterfly.gif" alt="">
+            </div>
+
+            <div class="butterfly butterfly-3">
+                <span class="butterfly-glow"></span>
+                <img src="images/butterfly.gif" alt="">
+            </div>
+
+            <div class="butterfly butterfly-4">
+                <span class="butterfly-glow"></span>
+                <img src="images/butterfly.gif" alt="">
+            </div>
+
+        </div>
+        
+            <div class="rules-arrow-position">
+        
+                <!-- Верхняя стрелка — вправо -->
+                <div class="rule-sign top-arrow"
+                     onclick="this.classList.toggle('flipped')">
+                    <div class="rule-sign-inner">
+                        <div class="rule-sign-front">
+                            <img src="images/rules-arrow.png" alt="">
+                            <span>НЕ ТРОГАТЬ МОЁ БОЛОТО!</span>
+                        </div>
+                        <div class="rule-sign-back">
+                            <img src="images/rules-arrow.png" alt="">
+                            <span>Я ЖЕ ПРЕДУПРЕЖДАЛ!</span>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Средняя стрелка — влево -->
+                <div class="rule-sign middle-arrow-left"
+                     onclick="this.classList.toggle('flipped')">
+                    <div class="rule-sign-inner">
+                        <div class="rule-sign-front">
+                            <img src="images/rules-arrow.png" alt="">
+                            <span>НЕ МУСОРИТЬ!</span>
+                        </div>
+                        <div class="rule-sign-back">
+                            <img src="images/rules-arrow.png" alt="">
+                            <span>Я ТУТ И ТАК УБИРАЮСЬ!</span>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Нижняя стрелка — вправо -->
+                <div class="rule-sign middle-arrow"
+                     onclick="this.classList.toggle('flipped')">
+                    <div class="rule-sign-inner">
+                        <div class="rule-sign-front">
+                            <img src="images/rules-arrow.png" alt="">
+                            <span>НЕ КРИЧАТЬ!</span>
+                        </div>
+                        <div class="rule-sign-back">
+                            <img src="images/rules-arrow.png" alt="">
+                            <span>ТИШЕ, Я ОТДЫХАЮ!</span>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+        </div>
+    </section>
 
 
-        <!-- ОБИТАТЕЛИ БОЛОТА -->
+    <!-- ОБИТАТЕЛИ БОЛОТА -->
         <section class="section" id="inhabitants">
 
             <h2>ОБИТАТЕЛИ БОЛОТА</h2>
