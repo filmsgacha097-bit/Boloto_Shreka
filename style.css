@@ -2,6 +2,25 @@
    1. ОСНОВНЫЕ НАСТРОЙКИ
 ===================================== */
 
+:root {
+    /* Основная цветовая палитра */
+    --color-swamp: #263D25;
+    --color-header: #203B24;
+    --color-moss: #647A3E;
+    --color-parchment: #D8C69A;
+    --color-cream: #E9E1C9;
+    --color-brown: #493323;
+    --color-gold: #D6A94D;
+    --color-highlight: #FFD45C;
+
+    /* Шрифты */
+    --font-heading: 'Ruslan Display', cursive;
+    --font-main: 'Roboto Slab', serif;
+
+    /* Плавность анимаций */
+    --transition-default: 0.3s ease;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,9 +33,9 @@ html {
 
 body {
     min-width: 320px;
-    background-color: #263D25;
-    color: #E9E1C9;
-    font-family: 'Roboto Slab', serif;
+    background-color: var(--color-swamp);
+    color: var(--color-cream);
+    font-family: var(--font-main);
     overflow-x: hidden;
 }
 
