@@ -54,14 +54,14 @@ body {
     justify-content: space-between;
     gap: 20px;
 
-    background-color: #203B24;
+    background-color: var(--color-header);
 
     position: relative;
     z-index: 10;
 }
 
 .logo {
-    color: #E9E1C9;
+    color: var(--color-cream);
     font-family: 'Ruslan Display', cursive;
     font-size: 27px;
     text-decoration: none;
@@ -75,7 +75,7 @@ body {
 }
 
 .navigation a {
-    color: #E9E1C9;
+    color: var(--color-cream);
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
@@ -85,7 +85,7 @@ body {
 }
 
 .navigation a:hover {
-    color: #FFD45C;
+    color: var(--color-highlight);
     text-shadow:
         0 0 5px #FFD45C,
         0 0 12px rgba(255, 212, 92, 0.7);
@@ -99,7 +99,7 @@ body {
     border: none;
     border-radius: 50%;
 
-    background-color: #647A3E;
+    background-color: var(--color-moss);
     color: #E9E1C9;
 
     font-size: 22px;
@@ -1248,4 +1248,380 @@ model-viewer::part(default-progress-mask) {
     0%, 100% { transform: translate(0, 0) rotate(-5deg); }
     30% { transform: translate(-35px, -40px) rotate(10deg); }
     60% { transform: translate(-55px, 10px) rotate(-12deg); }
+}
+/* =========================
+   ОБИТАТЕЛИ БОЛОТА
+========================= */
+
+/* Секция */
+.inhabitants {
+    position: relative;
+    padding: 0;
+    background-color: transparent; 
+    display: flex;
+    justify-content: center;
+    overflow: visible;
+}
+
+/* Обертка (строго по размеру картинки) */
+.inhabitants-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1920px;
+    display: flex;
+}
+
+/* Фон */
+/* Фон */
+.inhabitants-bg-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    
+    /* ВАЖНО: Добавляем маску, чтобы верх и низ картинки плавно растворялись */
+    -webkit-mask-image: linear-gradient(
+        to bottom, 
+        transparent 0%, 
+        black 10%, 
+        black 90%, 
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom, 
+        transparent 0%, 
+        black 10%, 
+        black 90%, 
+        transparent 100%
+    );
+}
+
+/* Сцена (ровно поверх картинки) */
+.inhabitants-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between; 
+    align-items: flex-end; 
+    padding: 0 5% 2% 5%; 
+}
+
+/* --- СВИТОК --- */
+.inhabitants-scroll {
+    position: relative;
+    width: 500px;
+    z-index: 3;
+    animation: float-scroll 4s ease-in-out infinite;
+    margin-bottom: 80px; 
+    margin-left: 10%; 
+}
+
+.scroll-bg-img {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(5px 10px 15px rgba(0,0,0,0.5));
+}
+
+/* Текст на свитке */
+.scroll-text {
+    position: absolute;
+    top: 18%; 
+    left: 10%;
+    width: 80%;
+    height: 65%;
+    color: #493323;
+    font-family: 'Roboto Slab', serif;
+    font-size: 25px;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+}
+
+.scroll-text h3 {
+    font-family: 'Ruslan Display', cursive;
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.scroll-text p {
+    margin-bottom: 6px;
+}
+
+.donkey-phrase {
+    margin-top: auto; 
+    font-family: 'Ruslan Display', cursive;
+    font-size: 22px;
+    color: #2e5c1e; 
+    text-align: center;
+    transform: rotate(-3deg);
+    text-shadow: 1px 1px 0 #d8c69a;
+    transition: transform 0.2s ease;
+}
+
+/* --- ОСЁЛ --- */
+.inhabitants-donkey {
+    position: relative;
+    width: 1000px;  
+    height: 1100px; 
+    z-index: 4;
+    cursor: pointer;
+    margin-right: -17%; 
+    margin-bottom: -100px; 
+    transform: scaleX(-1);
+}
+
+.inhabitants-donkey model-viewer {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    outline: none;
+}
+
+/* --- АНИМАЦИИ --- */
+@keyframes float-scroll {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* --- ВЫВЕСКА МЕЖДУ РАЗДЕЛАМИ --- */
+.inhabitants-header {
+    position: relative; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    
+    /* Поднимаем вывеску вверх, чтобы она налезла на предыдущий блок */
+    margin-top: -150px; 
+    margin-bottom: -50px; 
+    
+    z-index: 20; 
+    pointer-events: none; 
+}
+
+.inhabitants-title-img {
+    width: 100%;
+    max-width: 850px; 
+    height: auto;
+    display: block;
+    filter: drop-shadow(0px 15px 25px rgba(0, 0, 0, 0.8)); 
+}
+
+/* --- АДАПТИВ ДЛЯ МОБИЛОК --- */
+@media (max-width: 800px) {
+    .inhabitants-scene {
+        height: auto;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .inhabitants-scroll {
+        width: 90%;
+        max-width: 350px;
+        margin-left: 0;
+    }
+
+    .inhabitants-donkey {
+        width: 300px;
+        height: 350px;
+        margin-right: 0;
+    }
+
+    .scroll-text {
+        font-size: 13px;
+    }
+    
+    .inhabitants-header {
+        margin-top: -50px; /* На мобилках поднимаем чуть меньше */
+        margin-bottom: -20px;
+    }
+}
+/* =========================
+   ФИОНА (ОБИТАТЕЛИ)
+========================= */
+
+.fiona-section {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: 120px auto 0; /* Большой отступ сверху, чтобы разлепить с Ослом */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+    z-index: 5;
+}
+
+/* Персонаж */
+.fiona-character {
+    width: 350px;
+    position: relative;
+    z-index: 2;
+}
+
+.fiona-character img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(5px 10px 15px rgba(0,0,0,0.5));
+    transition: opacity 0.3s ease;
+}
+
+/* Пергамент */
+.fiona-scroll {
+    position: relative;
+    width: 450px;
+    z-index: 2;
+}
+
+/* Текст на пергаменте */
+.fiona-text {
+    position: absolute;
+    top: 15%; 
+    left: 10%;
+    width: 80%;
+    height: 70%;
+    color: #493323;
+    font-family: 'Roboto Slab', serif;
+    font-size: 14px; 
+    line-height: 1.35;
+    display: flex;
+    flex-direction: column;
+}
+
+.fiona-text h3 {
+    font-family: 'Ruslan Display', cursive;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.fiona-text p {
+    margin-bottom: 5px;
+}
+
+.fiona-quote {
+    margin-top: auto; 
+    font-family: 'Ruslan Display', cursive;
+    font-size: 19px;
+    color: #2e5c1e;
+    text-align: center;
+    line-height: 1.1;
+    transform: rotate(-2deg);
+    text-shadow: 1px 1px 0 #d8c69a;
+}
+
+/* Слайдер "ОБЛИК" */
+.fiona-switcher {
+    position: absolute;
+    bottom: -60px; /* Сдвигаем вниз за пределы пергамента */
+    left: 55%; /* Центрируем под пергаментом */
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 5;
+}
+
+.switcher-label {
+    font-family: 'Ruslan Display', cursive;
+    font-size: 32px;
+    color: #E9E1C9;
+    text-shadow: 2px 2px 4px #000;
+    letter-spacing: 2px;
+}
+
+.switch-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.switch-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 3px solid #493323;
+    background: #D8C69A;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    padding: 0;
+}
+
+.switch-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.switch-btn:hover {
+    transform: scale(1.1);
+}
+
+.switch-btn.active {
+    box-shadow: 0 0 15px #FFD45C;
+    border-color: #FFD45C;
+}
+
+/* Деревянная плашка */
+.switch-track {
+    width: 160px;
+    height: 34px;
+    background: #c99e72; 
+    border-radius: 17px;
+    border: 3px solid #493323;
+    position: relative;
+    cursor: pointer;
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.3);
+}
+
+/* Ползунок */
+.switch-thumb {
+    width: 34px;
+    height: 34px;
+    background: #FFD45C;
+    border-radius: 50%;
+    position: absolute;
+    top: -3px;
+    left: -3px; /* Начальная позиция слева */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    border: 2px solid #493323;
+}
+
+/* Позиция ползунка справа (для Огра) */
+.switch-thumb.ogress-active {
+    transform: translateX(126px); 
+}
+
+/* Адаптив для мобилок */
+@media (max-width: 900px) {
+    .fiona-section {
+        flex-direction: column;
+        gap: 40px;
+        margin-top: 80px;
+    }
+    
+    .fiona-character {
+        width: 280px;
+    }
+    
+    .fiona-scroll {
+        width: 90%;
+        max-width: 400px;
+    }
+
+    .fiona-switcher {
+        position: relative;
+        bottom: 0;
+        left: 0;
+        transform: none;
+        margin-top: 20px;
+    }
 }

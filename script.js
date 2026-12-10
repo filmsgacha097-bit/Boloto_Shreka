@@ -257,3 +257,153 @@ if (rulesSection) {
         rulesSection.style.setProperty('--light-y', '-1000px');
     });
 }
+// ==============================
+// ИНТЕРАКТИВ С ОСЛОМ (3D)
+// ==============================
+
+const donkeyModel = document.querySelector('#donkeyModel');
+
+let donkeyAnimation = null;
+let donkeyIsPlaying = false;
+
+// Подключаем звуки (если у тебя один звук, оставь только первый элемент в массиве)
+const donkeyVoices = [
+    new Audio('audio/donkey-1.mp3'),
+];
+
+let lastDonkeyVoiceIndex = -1;
+
+if (donkeyModel) {
+    
+    // 1. Загружаем анимацию
+    donkeyModel.addEventListener('load', () => {
+        const animations = donkeyModel.availableAnimations;
+        if (animations.length > 0) {
+            donkeyAnimation = animations[0]; 
+            donkeyModel.animationName = donkeyAnimation;
+            donkeyModel.currentTime = 0;
+            donkeyModel.pause();
+        }
+    });
+
+    // 2. Функция активации
+    function activateDonkey() {
+        if (donkeyIsPlaying) return;
+
+        donkeyIsPlaying = true;
+        donkeyModel.currentTime = 0;
+        
+        // --- ИГРАЕМ ЗВУК ---
+        let randomIndex;
+        do {
+            randomIndex = Math.floor(Math.random() * donkeyVoices.length);
+        } while (randomIndex === lastDonkeyVoiceIndex && donkeyVoices.length > 1);
+        
+        lastDonkeyVoiceIndex = randomIndex;
+        const voice = donkeyVoices[randomIndex];
+        
+        voice.currentTime = 0;
+        voice.play().catch(error => {
+            console.error('Не удалось воспроизвести голос Осла:', error);
+        });
+        // -------------------
+
+        // Меняем фразу на свитке
+        const donkeyPhrase = document.querySelector('.donkey-phrase');
+        if (donkeyPhrase) {
+            const phrases = [
+                "ЭЙ! ТЫ! ДА, ТЫ!",
+                "А ШРЕК ЗНАЕТ, ЧТО ТЫ ТУТ?",
+                "У МЕНЯ ЕСТЬ ВАФЛИ!",
+                "Я ТАКОЙ ГОЛОДНЫЙ...",
+                "ПОЕХАЛИ В ДАЛЁКИЕ КРАЯ!",
+                "МЫ УЖЕ ПРИЕХАЛИ?"
+            ];
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            donkeyPhrase.textContent = randomPhrase;
+            
+            donkeyPhrase.style.transform = 'scale(1.2) rotate(2deg)';
+            setTimeout(() => {
+                donkeyPhrase.style.transform = 'scale(1) rotate(-3deg)';
+            }, 200);
+        }
+        
+        // Запускаем анимацию
+        if (donkeyAnimation) {
+            donkeyModel.play({ repetitions: 1 });
+        } else {
+            // Если анимации нет, просто сбрасываем флаг через секунду
+            setTimeout(() => { donkeyIsPlaying = false; }, 1000);
+        }
+    }
+
+    donkeyModel.addEventListener('click', activateDonkey);
+
+    donkeyModel.addEventListener('finished', () => {
+        donkeyModel.pause();
+        donkeyModel.currentTime = 0;
+        donkeyIsPlaying = false;
+    });
+}
+// ==============================
+// ПЕРЕКЛЮЧАТЕЛЬ ОБЛИКА ФИОНЫ
+// ==============================
+
+const fionaImage = document.querySelector('#fionaImage');
+const switchThumb = document.querySelector('#switchThumb');
+const switchTrack = document.querySelector('#switchTrack');
+const humanBtn = document.querySelector('#humanBtn');
+const ogressBtn = document.querySelector('#ogressBtn');
+const fionaTextContainer = document.querySelector('#fionaTextContainer');
+
+const fionaTexts = {
+    human: `
+        <h3>ФИОНА</h3>
+        <p><strong>Имя:</strong> Фиона</p>
+        <p><strong>Вид:</strong> Принцесса</p>
+        <p><strong>Характер:</strong> Добрая, смелая, упрямая</p>
+        <p><strong>Особые приметы:</strong> Огромная сила и зелёная кожа</p>
+        <p><strong>Любит:</strong> Семью, свободу и приключения</p>
+        <div class="fiona-quote">НЕ СУДИ КНИГУ<br>ПО ОБЛОЖКЕ.</div>
+    `,
+    ogress: `
+        <h3>ФИОНА (ОГР)</h3>
+        <p><strong>Имя:</strong> Фиона</p>
+        <p><strong>Вид:</strong> Огр</p>
+        <p><strong>Характер:</strong> Решительная, весёлая, сильная</p>
+        <p><strong>Особые приметы:</strong> Зелёная кожа, огромный рост</p>
+        <p><strong>Любит:</strong> Шрека, болото и вафли</p>
+        <div class="fiona-quote">Я НЕ ПРИНЦЕССА.<br>Я ОГР!</div>
+    `
+};
+
+function setFionaForm(form) {
+    if (!fionaImage) return;
+
+    if (form === 'ogress') {
+        fionaImage.src = 'images/fiona-ogress.png';
+        switchThumb.classList.add('ogress-active');
+        ogressBtn.classList.add('active');
+        humanBtn.classList.remove('active');
+        if (fionaTextContainer) fionaTextContainer.innerHTML = fionaTexts.ogress;
+    } else {
+        fionaImage.src = 'images/fiona-human.png';
+        switchThumb.classList.remove('ogress-active');
+        humanBtn.classList.add('active');
+        ogressBtn.classList.remove('active');
+        if (fionaTextContainer) fionaTextContainer.innerHTML = fionaTexts.human;
+    }
+}
+
+if (humanBtn && ogressBtn && switchTrack) {
+    humanBtn.addEventListener('click', () => setFionaForm('human'));
+    ogressBtn.addEventListener('click', () => setFionaForm('ogress'));
+    
+    switchTrack.addEventListener('click', () => {
+        if (switchThumb.classList.contains('ogress-active')) {
+            setFionaForm('human');
+        } else {
+            setFionaForm('ogress');
+        }
+    });
+}

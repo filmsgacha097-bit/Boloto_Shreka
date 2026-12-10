@@ -265,13 +265,108 @@
         </div>
     </section>
 
+        <!-- ВЫВЕСКА (вылезает наверх и наезжает на предыдущий блок) -->
+    <div class="inhabitants-header">
+        <img src="images/inhabitants-title.png" alt="Обитатели болота" class="inhabitants-title-img">
+    </div>
 
     <!-- ОБИТАТЕЛИ БОЛОТА -->
-        <section class="section" id="inhabitants">
+    <section class="section inhabitants" id="inhabitants">
+        
+        <!-- Обертка, которая держит картинку и сцену вместе -->
+        <div class="inhabitants-wrapper">
+            
+            <!-- ФОН (картинка) -->
+            <img src="images/inhabitants-bg.png" alt="Болото" class="inhabitants-bg-img">
 
-            <h2>ОБИТАТЕЛИ БОЛОТА</h2>
+            <!-- Сцена (накладывается ровно поверх картинки) -->
+            <div class="inhabitants-scene">
+                
+                <!-- Свиток с текстом -->
+                <div class="inhabitants-scroll">
+                    <img src="images/scroll.png" alt="Пергамент" class="scroll-bg-img">
+                    <div class="scroll-text">
+                        <h3>ОСЁЛ</h3>
+                        <p><strong>Имя:</strong> Осёл</p>
+                        <p><strong>Вид:</strong> Говорящий осёл</p>
+                        <p><strong>Характер:</strong><br>болтливый, добрый, любопытный</p>
+                        <p><strong>Особые приметы:</strong><br>не умеет молчать</p>
+                        <p><strong>Любит:</strong><br>петь, болтать и влипать<br>в неприятности</p>
+                        
+                        <div class="donkey-phrase">ЭЙ! ТЫ! ДА, ТЫ!</div>
+                    </div>
+                </div>
 
-        </section>
+                <!-- 3D-Осёл -->
+                <div class="inhabitants-donkey" id="donkeyContainer">
+                    <model-viewer
+                        id="donkeyModel"
+                        src="images/donkey.glb"
+                        alt="Осёл"
+                        orientation="0deg 0deg 180deg" 
+                        shadow-intensity="1"
+                        interaction-prompt="none"
+                        loading="lazy" 
+                    ></model-viewer>
+                </div>
+
+            </div>
+        </div>
+            <!-- ======================== -->
+    <!-- ФИОНА (Второй обитатель) -->
+    <!-- ======================== -->
+    <div class="fiona-section">
+        
+        <!-- Персонаж -->
+        <div class="fiona-character">
+            <img src="images/fiona-human.png" alt="Фиона" id="fionaImage">
+        </div>
+
+        <!-- Пергамент с текстом -->
+        <div class="fiona-scroll">
+            <img src="images/scroll.png" alt="Пергамент" class="scroll-bg-img">
+            
+            <div class="scroll-text fiona-text" id="fionaTextContainer">
+                <!-- Текст будет меняться через JS -->
+                <h3>ФИОНА</h3>
+                <p><strong>Имя:</strong> Фиона</p>
+                <p><strong>Вид:</strong> Принцесса</p>
+                <p><strong>Характер:</strong> Добрая, смелая, упрямая</p>
+                <p><strong>Особые приметы:</strong> Огромная сила и зелёная кожа</p>
+                <p><strong>Любит:</strong> Семью, свободу и приключения</p>
+                
+                <div class="fiona-quote" id="fionaQuote">НЕ СУДИ КНИГУ<br>ПО ОБЛОЖКЕ.</div>
+            </div>
+        </div>
+
+        <!-- Переключатель Облика -->
+        <div class="fiona-switcher">
+            <span class="switcher-label">ОБЛИК</span>
+            
+            <div class="switch-container">
+                <!-- Иконка Человек -->
+                <button class="switch-btn active" id="humanBtn">
+                    <img src="images/icon-human.png" alt="Человек">
+                </button>
+                
+                <!-- Ползунок -->
+                <div class="switch-track" id="switchTrack">
+                    <div class="switch-thumb" id="switchThumb"></div>
+                </div>
+                
+                <!-- Иконка Огр -->
+                <button class="switch-btn" id="ogressBtn">
+                    <img src="images/icon-ogress.png" alt="Огр">
+                </button>
+            </div>
+        </div>
+
+    </div>
+    <!-- ======================== -->
+    <!-- КОНЕЦ БЛОКА ФИОНЫ        -->
+    <!-- ======================== -->
+    </section>
+        
 
 
         <!-- БОЛОТНОЕ КИНО -->
