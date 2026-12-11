@@ -721,6 +721,44 @@ model-viewer::part(default-progress-mask) {
     opacity: 0;
 }
 
+/* Фоновая картинка раздела «Досье» */
+.dossier {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.dossier::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("images/bg-dosie.png");
+    background-size: 40% auto;
+    background-position: -20% center;
+    background-repeat: no-repeat;
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.dossier::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+
+    background-image: url("images/bg-dosie2.png");
+    background-size: 50% auto;
+    background-repeat: no-repeat;
+    background-position: right center;
+
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+}
+
 /* Адаптация для планшетов */
 
 @media (max-width: 900px) {
@@ -2776,4 +2814,194 @@ html {
     color: #b69a65;
     font-family: "Ruslan Display", serif;
     letter-spacing: 1px;
+}
+/* =========================
+   КУВШИНКИ И БОЛОТНАЯ ВОДА
+========================= */
+
+.rules-signpost {
+    z-index: 1;
+}
+
+/* Вода под столбом */
+.rules-water {
+    position: absolute;
+    z-index: 0;
+    left: -12%;
+    bottom: 0;
+    width: 124%;
+    height: 110px;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(ellipse at 50% 30%,
+            rgba(90, 120, 65, 0.35),
+            transparent 65%),
+        linear-gradient(
+            to bottom,
+            #263d2b,
+            #101b16 75%
+        );
+
+    box-shadow: 0 -8px 25px rgba(80, 120, 65, 0.12);
+    overflow: hidden;
+}
+
+/* Круги ряби на воде */
+.rules-water::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: repeating-radial-gradient(
+        ellipse at 50% 50%,
+        transparent 0 18px,
+        rgba(150, 180, 110, 0.13) 20px,
+        transparent 23px 38px
+    );
+
+    animation: swampRipple 9s linear infinite;
+}
+
+/* Мягкое болотное свечение */
+.rules-water::after {
+    content: "";
+    position: absolute;
+    width: 45%;
+    height: 35px;
+    left: 28%;
+    top: 20px;
+    border-radius: 50%;
+    background: rgba(130, 165, 90, 0.13);
+    filter: blur(18px);
+    animation: waterGlow 4s ease-in-out infinite alternate;
+}
+
+/* Кувшинки */
+.rules-lilies {
+    position: absolute;
+    z-index: 3;
+    width: 25%;
+    height: auto;
+    left: 2%;
+    bottom: -2%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Столб поверх воды */
+.rules-pole {
+    position: relative;
+    z-index: 2;
+}
+
+/* Анимация ряби */
+@keyframes swampRipple {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 45px 25px;
+    }
+}
+
+/* Пульсация отражения */
+@keyframes waterGlow {
+    from {
+        opacity: 0.4;
+        transform: scaleX(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1.2);
+    }
+}
+/* ЧЕЛОВЕЧЕСКИЙ ОБЛИК ФИОНЫ — PNG */
+
+.fiona-character .fiona-human-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    background: transparent;
+    pointer-events: none;
+}
+
+/* Скрытие человеческого облика */
+.fiona-character .fiona-human-image.fiona-hidden {
+    display: none;
+}
+/* ОГРСКИЙ ОБЛИК ФИОНЫ — PNG */
+
+.fiona-character .fiona-ogress-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    background: transparent;
+    pointer-events: none;
+}
+
+.fiona-character .fiona-ogress-image.fiona-hidden {
+    display: none;
+}
+/* ============================== */
+/* БОЛОТНЫЕ КАМЫШИ ВОКРУГ ФИОНЫ   */
+/* ============================== */
+
+.fiona-section {
+    position: relative;
+}
+
+.fiona-reeds {
+    position: absolute;
+    bottom: -80px;
+    width: 260px;
+    height: 390px;
+    z-index: 1;
+    pointer-events: none;
+    transform-origin: bottom center;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 0 12px rgba(151, 190, 57, 0.25));
+}
+
+.fiona-reeds img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.fiona-reeds-left {
+    left: 0;
+    animation: reeds-left-sway 7s ease-in-out infinite alternate;
+}
+
+.fiona-reeds-right {
+    right: 0;
+    transform: scaleX(-1);
+    animation: reeds-right-sway 8s ease-in-out infinite alternate;
+}
+
+@keyframes reeds-left-sway {
+    from {
+        transform: rotate(-2deg);
+    }
+    to {
+        transform: rotate(2deg);
+    }
+}
+
+@keyframes reeds-right-sway {
+    from {
+        transform: scaleX(-1) rotate(-2deg);
+    }
+    to {
+        transform: scaleX(-1) rotate(2deg);
+    }
+}
+/* Отступ перед разделом Драконихи */
+.dragon-section {
+    margin-top: 100px;
 }

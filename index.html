@@ -37,7 +37,7 @@
             <a href="#rules">Правила</a>
             <a href="#inhabitants">Обитатели</a>
             <a href="#cinema">Кино</a>
-            <a href="#message">Послание</a>
+            <a href="#feedback">Послание</a>
         </nav>
 
         <button class="theme-toggle" id="themeToggle"
@@ -183,11 +183,20 @@
         <h2 class="rules-title">ПРАВИЛА МОЕГО БОЛОТА</h2>
         <div class="rules-signpost">
 
+            <!-- Тёмная болотная вода -->
+        <div class="rules-water"></div>
+
             <!-- Основа указателя -->
             <img
                 class="rules-pole"
                 src="images/rules-pole.png"
                 alt="Деревянный столб на болоте"
+            >
+            <!-- Кувшинки у основания столба -->
+            <img
+                class="rules-lilies"
+                src="images/kuvshinki.png"
+                alt=""
             >
             <!-- Летающие бабочки с фонариками -->
         <div class="butterflies">
@@ -327,23 +336,31 @@
             <span></span>
             <span></span>
         </div>
+
+                <!-- Камыши по краям болотной сцены -->
+        <div class="fiona-reeds fiona-reeds-left">
+            <img src="images/kamishi.png" alt="">
+        </div>
+
+        <div class="fiona-reeds fiona-reeds-right">
+            <img src="images/kamishi.png" alt="">
+        </div>
         
                 <!-- Персонаж -->
                 <div class="fiona-character">
-            <model-viewer
+            <img
                 id="fionaHumanModel"
-                src="images/fiona-human.glb"
+                class="fiona-human-image"
+                src="images/fiona-human.png"
                 alt="Фиона человек"
-                interaction-prompt="none">
-            </model-viewer>
+            >
 
-            <model-viewer
+            <img
                 id="fionaOgressModel"
-                src="images/fiona-ogress.glb"
+                class="fiona-ogress-image fiona-hidden"
+                src="images/fiona-ogress.png"
                 alt="Фиона огр"
-                interaction-prompt="none"
-                class="fiona-hidden">
-            </model-viewer>
+            >
         </div>
 
         <!-- Пергамент с текстом -->
