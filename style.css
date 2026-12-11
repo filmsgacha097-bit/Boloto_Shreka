@@ -3005,3 +3005,1235 @@ html {
 .dragon-section {
     margin-top: 100px;
 }
+
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ САЙТА «БОЛОТО ШРЕКА»
+========================================= */
+
+/* Кнопка меню скрыта на компьютере */
+.menu-toggle {
+    display: none;
+}
+
+/* Планшеты */
+@media (max-width: 900px) {
+
+    .header {
+        padding: 10px 18px;
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .navigation a {
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        white-space: normal;
+    }
+
+    .dossier-details {
+        font-size: 11px;
+    }
+}
+
+/* ТЕЛЕФОНЫ */
+@media (max-width: 600px) {
+
+    /* ===== ШАПКА И МЕНЮ ===== */
+
+    .header {
+        min-height: 65px;
+        padding: 8px 14px;
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border: 2px solid #D6A94D;
+        border-radius: 7px;
+        background: #493323;
+        color: #E9E1C9;
+        font-size: 23px;
+        cursor: pointer;
+        order: 2;
+    }
+
+    .theme-toggle {
+        order: 3;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 15px;
+        background: #203B24;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        z-index: 100;
+        box-shadow: 0 8px 15px rgba(0,0,0,.45);
+    }
+
+    .navigation.menu-open {
+        display: flex;
+    }
+
+    .navigation a {
+        padding: 13px 10px;
+        font-size: 15px;
+        border-bottom: 1px solid rgba(214,169,77,.25);
+    }
+
+    body.light-theme .navigation {
+        background: #E9E1C9;
+    }
+
+    /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+
+    .hero {
+        height: 620px;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        left: 17px;
+        top: 35px;
+        width: calc(100% - 34px);
+    }
+
+    .hero-intro {
+        max-width: 290px;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 17px;
+    }
+
+    .hero h1 {
+        width: 100%;
+        font-size: clamp(27px, 8vw, 36px);
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+    .hero-character {
+        width: 290px;
+        height: 380px;
+        right: -25px;
+        bottom: -25px;
+    }
+
+    .shrek-prompt {
+        top: -25px;
+        right: 125px;
+        padding: 9px 12px;
+        gap: 3px;
+    }
+
+    .shrek-prompt span {
+        font-size: 15px;
+    }
+
+    .shrek-prompt small {
+        font-size: 9px;
+    }
+
+    .warning-sign {
+        left: 8px;
+        bottom: 10px;
+        width: 175px;
+    }
+
+    .warning-sign span {
+        font-size: 17px;
+    }
+
+    /* ===== ОБЩИЕ ЗАГОЛОВКИ ===== */
+
+    .section {
+        padding: 45px 12px;
+    }
+
+    .section h2 {
+        font-size: 26px;
+    }
+
+    /* ===== ДОСЬЕ ШРЕКА ===== */
+
+    .dossier {
+        padding: 35px 8px 40px;
+    }
+
+    .dossier-title {
+        font-size: 26px;
+        margin-bottom: 15px;
+    }
+
+    .dossier-board {
+        width: 100%;
+    }
+
+    .dossier-details {
+        font-size: 9px;
+        line-height: 1.45;
+    }
+
+    .dossier-details h3 {
+        font-size: 12px;
+        margin-bottom: 3px;
+    }
+
+    .dossier-details p {
+        margin-bottom: 1px;
+    }
+
+    .dossier-stat {
+        margin-top: 3px;
+    }
+
+    .dossier-stat-label {
+        font-size: 7px;
+    }
+
+    .dossier-stat-track {
+        height: 5px;
+    }
+
+    .dossier-stamp {
+        width: 10%;
+    }
+
+    /* ===== ПРАВИЛА БОЛОТА ===== */
+
+    .rules {
+        padding: 45px 8px 55px;
+    }
+
+    .rules-title {
+        font-size: 25px;
+        line-height: 1.3;
+        margin-bottom: 25px;
+    }
+
+    .rules-signpost {
+        width: 100%;
+        max-width: 430px;
+    }
+
+    .rules-arrow-position {
+        top: 17%;
+        left: 42%;
+        width: 72%;
+        height: 75%;
+    }
+
+    .rules-arrow-position .rule-sign {
+        height: 95px;
+    }
+
+    .rule-sign-front span,
+    .rule-sign-back span {
+        font-size: clamp(10px, 3vw, 15px);
+        width: 65%;
+    }
+
+    .rules-water {
+        height: 65px;
+    }
+
+    .rules-lilies {
+        width: 30%;
+    }
+
+    .butterfly-glow {
+        width: 55px;
+        height: 55px;
+    }
+
+    /* ===== ВЫВЕСКА ОБИТАТЕЛЕЙ ===== */
+
+    .inhabitants-header {
+        margin-top: -35px;
+        margin-bottom: -10px;
+    }
+
+    .inhabitants-title-img {
+        width: 95%;
+    }
+
+    /* ===== ОСЁЛ ===== */
+
+    .inhabitants-wrapper {
+        display: block;
+        min-height: 620px;
+        overflow: hidden;
+    }
+
+    .inhabitants-bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .inhabitants-scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        gap: 0;
+        padding: 15px 0;
+    }
+
+    .inhabitants-scroll {
+        width: 85%;
+        max-width: 310px;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .scroll-text {
+        top: 17%;
+        left: 11%;
+        width: 78%;
+        height: 68%;
+        font-size: clamp(10px, 3vw, 13px);
+        line-height: 1.3;
+    }
+
+    .scroll-text h3 {
+        font-size: 17px;
+        margin-bottom: 4px;
+    }
+
+    .scroll-text p {
+        margin-bottom: 3px;
+    }
+
+    .donkey-phrase {
+        font-size: 13px;
+    }
+
+    .inhabitants-donkey {
+        width: 260px;
+        height: 300px;
+        max-width: 90%;
+        margin: 0;
+        flex-shrink: 0;
+        transform: scaleX(-1);
+    }
+
+    /* ===== ФИОНА ===== */
+
+    .fiona-section {
+        width: 100%;
+        margin: 45px auto 0;
+        padding: 35px 12px 35px;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .fiona-section::before {
+        inset: 5px;
+        border-width: 5px;
+        outline-offset: -11px;
+    }
+
+    .fiona-character {
+        width: min(230px, 70vw);
+        height: 340px;
+        flex-shrink: 0;
+    }
+
+    .fiona-character img {
+        width: 100%;
+        height: 100%;
+        max-height: 340px;
+        object-fit: contain;
+    }
+
+    .fiona-scroll {
+        width: 90%;
+        max-width: 330px;
+    }
+
+    .fiona-text {
+        top: 15%;
+        height: 70%;
+        font-size: 12px;
+        line-height: 1.25;
+    }
+
+    .fiona-text h3 {
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .fiona-text p {
+        margin-bottom: 3px;
+    }
+
+    .fiona-quote {
+        font-size: 14px;
+    }
+
+    .fiona-switcher {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        margin-top: 5px;
+        gap: 6px;
+    }
+
+    .switcher-label {
+        font-size: 22px;
+    }
+
+    .switch-container {
+        gap: 8px;
+    }
+
+    .switch-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .switch-track {
+        width: 115px;
+        height: 30px;
+    }
+
+    .switch-thumb {
+        width: 30px;
+        height: 30px;
+    }
+
+    .switch-thumb.ogress-active {
+        transform: translateX(85px);
+    }
+
+    .fiona-reeds {
+        width: 100px;
+        height: 230px;
+        bottom: -30px;
+    }
+
+    /* ===== КОТ В САПОГАХ ===== */
+
+    .puss-section {
+        display: flex;
+        flex-direction: column;
+        min-height: 650px;
+        padding-bottom: 15px;
+    }
+
+    .puss-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transform: none;
+    }
+
+    .puss-scene {
+        position: relative;
+        inset: auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 5px;
+        padding: 20px 0 5px;
+    }
+
+    .puss-scroll {
+        left: auto;
+        top: auto;
+        width: 78%;
+        max-width: 300px;
+        flex-shrink: 0;
+    }
+
+    .puss-text {
+        top: 16%;
+        left: 12%;
+        width: 76%;
+        height: 69%;
+        font-size: 10px;
+        line-height: 1.25;
+    }
+
+    .puss-text h3 {
+        font-size: 15px;
+    }
+
+    .puss-text p {
+        margin-bottom: 3px;
+    }
+
+    .puss-quote {
+        font-size: 10px;
+        margin-top: 5px;
+    }
+
+    .puss-character {
+        width: 65%;
+        height: 270px;
+        flex-shrink: 0;
+    }
+
+    .puss-character img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .puss-medallions {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 5px;
+    }
+
+    .puss-medallion {
+        width: 65px;
+        height: 65px;
+        flex-shrink: 0;
+    }
+
+    /* ===== ДРАКОНИХА ===== */
+
+    .dragon-section {
+        height: 760px;
+        min-height: 760px;
+        margin-top: 30px;
+    }
+
+    .dragon-bg {
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .dragon-scene {
+        height: 90%;
+    }
+
+    .dragon-character {
+        left: -5%;
+        bottom: 0;
+        width: 65%;
+        height: 52%;
+    }
+
+    .dragon-dossier {
+        right: 1%;
+        top: 3%;
+        width: 53%;
+        height: 55%;
+    }
+
+    .dragon-text {
+        width: 73%;
+        padding: 15% 4% 5%;
+        font-size: 9px;
+        line-height: 1.25;
+        transform: translateY(12px);
+    }
+
+    .dragon-text h3 {
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .dragon-text p {
+        margin: 5px 0;
+    }
+
+    .dragon-breath {
+        left: 30%;
+        top: 43%;
+        width: 35%;
+        height: 25%;
+    }
+
+    .dragon-rage {
+        width: 88%;
+        bottom: 2%;
+        gap: 8px;
+    }
+
+    .rage-button {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+    }
+
+    .rage-track {
+        height: 13px;
+    }
+
+    /* ===== ФИНАЛЬНЫЙ ШРЕК ===== */
+
+    .shrek-final {
+        height: 570px;
+        margin-top: 15px;
+    }
+
+    .shrek-final-character {
+        left: 0;
+        width: 100%;
+        height: 78%;
+    }
+
+    .shrek-speech {
+        width: 94%;
+        bottom: 17%;
+        font-size: 17px;
+        line-height: 1.3;
+    }
+
+    .btn-about-me {
+        right: 50%;
+        bottom: 2%;
+        transform: translateX(50%);
+        max-width: 90%;
+    }
+
+    .btn-about-me img {
+        width: min(190px, 55vw);
+    }
+
+    /* ===== БОЛОТНОЕ КИНО ===== */
+
+    .cinema-section {
+        height: 620px;
+        margin-top: 20px;
+    }
+
+    .cinema-bg {
+        object-position: center;
+    }
+
+    .cinema-video {
+        left: 12%;
+        top: 17%;
+        width: 76%;
+        height: 37%;
+    }
+
+    .cinema-laugh-button {
+        width: 135px;
+        left: 50%;
+        top: 38%;
+    }
+
+    .cinema-film {
+        width: 100%;
+        left: 50%;
+        bottom: 7%;
+    }
+
+    .cinema-pause-button {
+        top: 57%;
+        font-size: 12px;
+    }
+
+    /* ===== ОБРАТНАЯ СВЯЗЬ ===== */
+
+    .feedback-section {
+        min-height: 690px;
+        padding: 40px 10px 180px;
+    }
+
+    .feedback-title {
+        padding: 0 8px;
+        font-size: 25px;
+        line-height: 1.3;
+    }
+
+    .feedback-scroll {
+        width: 96%;
+        max-width: 420px;
+        min-width: 0;
+        margin: 25px auto 0;
+    }
+
+    .feedback-form {
+        top: 10% !important;
+        left: 16%;
+        width: 68%;
+        height: 78% !important;
+        gap: 5px !important;
+    }
+
+    .feedback-form label {
+        font-size: 10px !important;
+    }
+
+    .feedback-form input {
+        width: 100%;
+        height: 27px !important;
+        min-height: 27px;
+        max-height: 27px;
+        padding: 4px 6px !important;
+        font-size: 10px;
+    }
+
+    .feedback-form #visitorName {
+        flex: none !important;
+        height: 27px !important;
+        min-height: 27px !important;
+        max-height: 27px !important;
+    }
+
+    .feedback-form textarea {
+        width: 100%;
+        height: 55px !important;
+        min-height: 55px !important;
+        max-height: 55px !important;
+        padding: 5px !important;
+        font-size: 10px;
+    }
+
+    .feedback-submit {
+        padding: 7px 9px !important;
+        font-size: 10px !important;
+    }
+
+    .shrek-mailbox {
+        width: 34%;
+        left: 3%;
+        bottom: 0;
+    }
+
+    /* ===== ФУТЕР ===== */
+
+    .site-footer {
+        padding: 22px 10px;
+    }
+
+    .footer-title {
+        font-size: 23px;
+    }
+
+    .site-footer p {
+        font-size: 11px;
+    }
+
+}
+
+/* Очень узкие телефоны */
+@media (max-width: 360px) {
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero-character {
+        width: 260px;
+        right: -25px;
+    }
+
+    .puss-medallion {
+        width: 58px;
+        height: 58px;
+    }
+
+    .dragon-text {
+        font-size: 8px;
+    }
+
+    .feedback-title {
+        font-size: 22px;
+    }
+
+}
+
+/* ==========================================
+   МОБИЛЬНЫЕ ИСПРАВЛЕНИЯ: ОСЁЛ, ДРАКОНИХА, ШРЕК
+========================================== */
+
+@media (max-width: 600px) {
+
+    /* ===== ОСЁЛ ===== */
+
+    .inhabitants-wrapper {
+        position: relative;
+        display: block;
+        width: 100%;
+        min-height: 760px;
+        overflow: hidden;
+    }
+
+    .inhabitants-bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .inhabitants-scene {
+        position: absolute;
+        inset: 0;
+        display: block;
+        padding: 0;
+    }
+
+    .inhabitants-scroll {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 84%;
+        max-width: 330px;
+        margin: 0;
+        animation: none;
+    }
+
+    .scroll-text {
+        top: 17%;
+        left: 10%;
+        width: 80%;
+        height: 65%;
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    .scroll-text h3 {
+        font-size: 19px;
+        margin-bottom: 5px;
+    }
+
+    .scroll-text p {
+        margin-bottom: 4px;
+    }
+
+    .donkey-phrase {
+        font-size: 16px;
+    }
+
+    .inhabitants-donkey {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%) scaleX(-1);
+        width: 260px;
+        max-width: 75%;
+        height: 290px;
+        margin: 0;
+    }
+
+    .inhabitants-donkey model-viewer {
+        width: 100%;
+        height: 100%;
+    }
+
+
+    /* ===== ДРАКОНИХА ===== */
+
+    .dragon-section {
+        height: 850px;
+        min-height: 850px;
+        margin-bottom: 20px;
+    }
+
+    .dragon-bg {
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .dragon-scene {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Досье переносим наверх и увеличиваем */
+    .dragon-dossier {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: 78%;
+        height: 40%;
+    }
+
+    .dragon-stone {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .dragon-text {
+        width: 72%;
+        padding: 10% 4% 5%;
+        font-size: 11px;
+        line-height: 1.25;
+        transform: translateY(15px);
+    }
+
+    .dragon-text h3 {
+        font-size: 19px;
+        margin-bottom: 5px;
+    }
+
+    .dragon-text p {
+        margin: 5px 0;
+    }
+
+    /* Персонаж занимает нижнюю часть сцены */
+    .dragon-character {
+        left: 0;
+        bottom: 9%;
+        width: 82%;
+        height: 55%;
+    }
+
+    .dragon-character img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: left bottom;
+    }
+
+    /* Огонь и дым */
+    .dragon-breath {
+        left: 48%;
+        top: 43%;
+        width: 34%;
+        height: 27%;
+    }
+
+    /* Шкала ярости */
+    .dragon-rage {
+        left: 50%;
+        bottom: 2%;
+        width: 88%;
+        gap: 7px;
+    }
+
+    .rage-fire-icon,
+    .rage-smoke-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .rage-track {
+        height: 15px;
+    }
+
+
+    /* ===== ФИНАЛЬНЫЙ ШРЕК ===== */
+
+    .shrek-final {
+        position: relative;
+        height: 680px;
+        min-height: 680px;
+        margin-top: 20px;
+        overflow: hidden;
+    }
+
+    .shrek-final-character {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 96%;
+    }
+
+    .shrek-final-character model-viewer {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Реплика не должна прятаться за деревянной кнопкой */
+    .shrek-speech {
+        left: 50%;
+        bottom: 17%;
+        width: 94%;
+        font-size: clamp(16px, 4.5vw, 21px);
+        line-height: 1.3;
+        z-index: 3;
+    }
+
+    .btn-about-me {
+        position: absolute;
+        left: 50%;
+        right: auto;
+        bottom: 2%;
+        transform: translateX(-50%);
+        width: 75%;
+        max-width: 260px;
+        z-index: 4;
+    }
+
+    .btn-about-me img {
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+    }
+}
+
+
+/* Для совсем узких экранов */
+@media (max-width: 380px) {
+
+    .inhabitants-wrapper {
+        min-height: 720px;
+    }
+
+    .inhabitants-scroll {
+        width: 88%;
+    }
+
+    .dragon-section {
+        height: 800px;
+        min-height: 800px;
+    }
+
+    .dragon-dossier {
+        width: 84%;
+        height: 39%;
+    }
+
+    .shrek-final {
+        height: 640px;
+        min-height: 640px;
+    }
+
+    .shrek-speech {
+        bottom: 18%;
+        font-size: 15px;
+    }
+}
+
+/* ==========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ:
+   ДОСЬЕ ШРЕКА И ФИНАЛЬНЫЙ ШРЕК
+========================================== */
+
+@media (max-width: 600px) {
+
+    /* ДОСЬЕ ШРЕКА */
+
+    .dossier {
+        padding: 30px 8px 40px;
+    }
+
+    .dossier-title {
+        font-size: 27px;
+        margin-bottom: 20px;
+    }
+
+    .dossier-board {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .dossier-details {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .dossier-details h3 {
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .dossier-stat-label {
+        font-size: 8px;
+    }
+
+    .dossier-stat-track {
+        height: 5px;
+    }
+
+    .dossier-stat {
+        margin-top: 3px;
+    }
+
+
+    /* ФИНАЛЬНЫЙ ШРЕК */
+
+    .shrek-final {
+        height: 680px;
+        margin-top: 15px;
+    }
+
+    .shrek-final-character {
+        left: 0;
+        width: 100%;
+        height: 88%;
+        bottom: 0;
+    }
+
+    .shrek-final-character model-viewer {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Реплика — выше деревянной кнопки */
+    .shrek-speech {
+        left: 50%;
+        bottom: 25%;
+        transform: translateX(-50%);
+        width: 94%;
+        font-size: clamp(16px, 4.5vw, 22px);
+        line-height: 1.3;
+        z-index: 3;
+    }
+
+    /* Деревянная кнопка */
+    .btn-about-me {
+        position: absolute;
+        left: 50%;
+        right: auto;
+        bottom: 2%;
+        transform: translateX(-50%);
+        width: min(78vw, 320px);
+        max-width: 90%;
+        height: auto;
+        padding: 0;
+        z-index: 4;
+    }
+
+    .btn-about-me img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .btn-about-me:hover {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* Узкие телефоны */
+@media (max-width: 380px) {
+
+    .dossier-details {
+        font-size: 9px;
+    }
+
+    .dossier-details h3 {
+        font-size: 13px;
+    }
+
+    .dossier-stat-label {
+        font-size: 7px;
+    }
+
+    .shrek-final {
+        height: 650px;
+    }
+
+    .shrek-final-character {
+        height: 86%;
+    }
+
+    .shrek-speech {
+        bottom: 26%;
+        font-size: 15px;
+    }
+
+    .btn-about-me {
+        width: 80vw;
+    }
+}
+
+/* ИСПРАВЛЕНИЕ МОБИЛЬНОГО ДОСЬЕ ШРЕКА */
+
+@media (max-width: 600px) {
+
+    .dossier-board {
+        width: 100%;
+        overflow: visible;
+    }
+
+    /* Текст на пергаменте */
+    .dossier-details {
+        left: 42%;
+        top: 12%;
+        width: 48%;
+
+        font-size: 8px;
+        line-height: 1.15;
+    }
+
+    .dossier-details h3 {
+        font-size: 12px;
+        line-height: 1.2;
+        margin-bottom: 5px;
+    }
+
+    .dossier-details p {
+        margin: 0;
+    }
+
+    /* Шкалы характеристик */
+    .dossier-stat {
+        margin-top: 2px;
+    }
+
+    .dossier-stat-label {
+        font-size: 7px;
+        line-height: 1.1;
+        margin-bottom: 2px;
+    }
+
+    .dossier-stat-track {
+        height: 4px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .dossier-details {
+        font-size: 7px;
+    }
+
+    .dossier-details h3 {
+        font-size: 10px;
+    }
+
+    .dossier-stat-label {
+        font-size: 6px;
+    }
+}
