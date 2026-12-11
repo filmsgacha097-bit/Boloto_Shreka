@@ -1257,9 +1257,10 @@ model-viewer::part(default-progress-mask) {
 .inhabitants {
     position: relative;
     padding: 0;
-    background-color: transparent; 
+    background-color: transparent;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: stretch;
     overflow: visible;
 }
 
@@ -1271,12 +1272,12 @@ model-viewer::part(default-progress-mask) {
     display: flex;
 }
 
-/* Фон */
-/* Фон */
 .inhabitants-bg-img {
     width: 100%;
+    min-width: 100%;
     height: auto;
     display: block;
+
     
     /* ВАЖНО: Добавляем маску, чтобы верх и низ картинки плавно растворялись */
     -webkit-mask-image: linear-gradient(
@@ -1444,18 +1445,18 @@ model-viewer::part(default-progress-mask) {
 .fiona-section {
     position: relative;
     width: 100%;
-    max-width: 1100px;
-    margin: 120px auto 0; /* Большой отступ сверху, чтобы разлепить с Ослом */
+    max-width: 1300px;
+    margin: 120px auto 0;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 40px;
+    justify-content: center;
+    gap: 60px;
+    padding: 55px 30px 125px;
     z-index: 5;
 }
 
-/* Персонаж */
 .fiona-character {
-    width: 350px;
+    width: 220px;
     position: relative;
     z-index: 2;
 }
@@ -1463,6 +1464,8 @@ model-viewer::part(default-progress-mask) {
 .fiona-character img {
     width: 100%;
     height: auto;
+    max-height: 65vh;
+    object-fit: contain;
     display: block;
     filter: drop-shadow(5px 10px 15px rgba(0,0,0,0.5));
     transition: opacity 0.3s ease;
@@ -1471,30 +1474,30 @@ model-viewer::part(default-progress-mask) {
 /* Пергамент */
 .fiona-scroll {
     position: relative;
-    width: 450px;
+    width: 350px;
     z-index: 2;
 }
 
 /* Текст на пергаменте */
 .fiona-text {
     position: absolute;
-    top: 15%; 
+    top: 15%;
     left: 10%;
     width: 80%;
     height: 70%;
     color: #493323;
     font-family: 'Roboto Slab', serif;
-    font-size: 14px; 
-    line-height: 1.35;
+    font-size: 19px;
+    line-height: 1.2;
     display: flex;
     flex-direction: column;
 }
 
 .fiona-text h3 {
     font-family: 'Ruslan Display', cursive;
-    font-size: 24px;
+    font-size: 30px;
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .fiona-text p {
@@ -1504,7 +1507,7 @@ model-viewer::part(default-progress-mask) {
 .fiona-quote {
     margin-top: auto; 
     font-family: 'Ruslan Display', cursive;
-    font-size: 19px;
+    font-size: 20px;
     color: #2e5c1e;
     text-align: center;
     line-height: 1.1;
@@ -1515,8 +1518,8 @@ model-viewer::part(default-progress-mask) {
 /* Слайдер "ОБЛИК" */
 .fiona-switcher {
     position: absolute;
-    bottom: -60px; /* Сдвигаем вниз за пределы пергамента */
-    left: 55%; /* Центрируем под пергаментом */
+    bottom: 60px;
+    left: 50%;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
@@ -1624,4 +1627,1153 @@ model-viewer::part(default-progress-mask) {
         transform: none;
         margin-top: 20px;
     }
+}
+
+/* ============================== */
+/* КОТ В САПОГАХ                  */
+/* ============================== */
+
+.puss-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.puss-bg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.puss-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3% 6%;
+    z-index: 2;
+}
+
+.puss-scroll {
+    position: relative;
+    width: 25%;
+    z-index: 3;
+    left: 24%;
+    top: -20%;
+}
+
+.puss-scroll .scroll-bg-img {
+    display: block;
+    width: 100%;
+}
+
+.puss-text {
+    position: absolute;
+    top: 17%;
+    left: 12%;
+    width: 76%;
+    height: 68%;
+    overflow: hidden;
+    font-size: clamp(8px, 1.3vw, 18px);
+}
+
+.puss-character {
+    width: 45%;
+    height: 90%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.puss-character img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.puss-quote {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Медальоны */
+
+.puss-medallions {
+    position: absolute;
+    z-index: 4;
+    bottom: 1%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.puss-medallion {
+    width: 90px;
+    height: 90px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.puss-medallion img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.puss-medallion:hover {
+    transform: translateY(-8px) scale(1.08);
+}
+
+/* ============================== */
+/* СВЕТЛЯЧКИ ВОКРУГ ФИОНЫ         */
+/* ============================== */
+
+.fiona-fireflies {
+    position: absolute;
+    inset: -30px;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+}
+
+.fiona-fireflies span {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff4a8;
+    box-shadow:
+        0 0 6px 3px #ffe875,
+        0 0 16px 6px rgba(255, 213, 74, 0.6),
+        0 0 30px 10px rgba(255, 213, 74, 0.2);
+    animation: firefly-float 5s ease-in-out infinite,
+               firefly-glow 2s ease-in-out infinite alternate;
+}
+
+.fiona-fireflies span:nth-child(1) {
+    left: 8%;
+    top: 20%;
+    animation-delay: 0s, 0s;
+}
+
+.fiona-fireflies span:nth-child(2) {
+    left: 28%;
+    top: 65%;
+    animation-delay: -2s, -1s;
+}
+
+.fiona-fireflies span:nth-child(3) {
+    left: 48%;
+    top: 15%;
+    animation-delay: -1s, -0.5s;
+}
+
+.fiona-fireflies span:nth-child(4) {
+    left: 65%;
+    top: 75%;
+    animation-delay: -3s, -1.5s;
+}
+
+.fiona-fireflies span:nth-child(5) {
+    left: 85%;
+    top: 30%;
+    animation-delay: -1.5s, -0.8s;
+}
+
+.fiona-fireflies span:nth-child(6) {
+    left: 18%;
+    top: 85%;
+    animation-delay: -2.5s, -1.2s;
+}
+
+.fiona-fireflies span:nth-child(7) {
+    left: 75%;
+    top: 10%;
+    animation-delay: -4s, -0.3s;
+}
+
+.fiona-fireflies span:nth-child(8) {
+    left: 92%;
+    top: 65%;
+    animation-delay: -3.5s, -1.8s;
+}
+
+@keyframes firefly-float {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(18px, -25px);
+    }
+    50% {
+        transform: translate(-12px, -45px);
+    }
+    75% {
+        transform: translate(-25px, -15px);
+    }
+}
+
+@keyframes firefly-glow {
+    from {
+        opacity: 0.3;
+        scale: 0.7;
+    }
+    to {
+        opacity: 1;
+        scale: 1.3;
+    }
+}
+/* Декоративная рамка вокруг Фионы */
+.fiona-section::before {
+    content: "";
+    position: absolute;
+    inset: 10px 15px;
+
+    border: 9px ridge #80613a;
+    outline: 2px solid #d6a94d;
+    outline-offset: -17px;
+    border-radius: 25px;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(216, 198, 154, 0.12),
+        transparent 80%
+    );
+
+    box-shadow:
+        0 0 0 5px rgba(45, 54, 29, 0.8),
+        0 0 25px rgba(0, 0, 0, 0.65),
+        inset 0 0 30px rgba(214, 169, 77, 0.2);
+
+    pointer-events: none;
+    z-index: 1;
+}
+/* 3D-МОДЕЛЬ ФИОНЫ */
+
+.fiona-character {
+    position: relative;
+    width: 350px;
+    height: 650px;
+    z-index: 2;
+    flex-shrink: 0;
+}
+.fiona-character model-viewer {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.fiona-character model-viewer {
+    display: block;
+    width: 100%;
+    height: 65vh;
+    max-height: 650px;
+    min-height: 400px;
+    background: transparent;
+    pointer-events: none;
+}
+.fiona-character {
+    width: 420px;
+    height: 650px;
+    position: relative;
+    overflow: visible;
+    flex-shrink: 0;
+}
+
+.fiona-character model-viewer {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent;
+    --poster-color: transparent;
+}
+.fiona-character {
+    position: relative;
+}
+
+.fiona-character model-viewer {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.fiona-character model-viewer.fiona-hidden {
+    display: none;
+}
+/* Плавное переключение образов Кота */
+.puss-character {
+    position: relative;
+    width: 45%;
+    height: 90%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    top: -7%;
+}
+
+.puss-character img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    object-position: center bottom;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.puss-character img.changing {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+/* Подсветка выбранного медальона */
+.puss-medallion {
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.puss-medallion:hover {
+    transform: translateY(-7px) scale(1.08);
+}
+
+.puss-medallion.active {
+    filter: drop-shadow(0 0 10px #ffd36a);
+    transform: translateY(-5px) scale(1.06);
+}
+.puss-bg {
+    transform: translateY(-40px);
+}
+/* ============================== */
+/* РАЗДЕЛ ДРАКОНИХИ               */
+/* ============================== */
+
+.dragon-section {
+    position: relative;
+    width: 100%;
+    height: 750px;
+    overflow: hidden;
+    background: #24120e;
+    margin-bottom: 30px;
+}
+
+/* Фон */
+.dragon-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Основная сцена */
+.dragon-scene {
+    position: relative;
+    width: 100%;
+    height: 88%;
+    z-index: 1;
+}
+
+/* Дракониха слева */
+.dragon-character {
+    position: absolute;
+    left: 2%;
+    bottom: -15%;
+    width: 50%;
+    height: 90%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.dragon-character img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left bottom;
+}
+
+/* Дыхание Драконихи */
+.dragon-breath {
+    position: absolute;
+    left: 30%;
+    top: 18%;
+    width: 25%;
+    height: 35%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.dragon-breath-effect {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: opacity 0.3s ease;
+}
+
+.dragon-smoke {
+    opacity: 1;
+    clip-path: inset(0 0 5% 0);
+}
+
+.dragon-flame {
+    opacity: 0;
+    clip-path: inset(0 0 1% 0);
+}
+
+/* Каменное досье */
+.dragon-dossier {
+    position: absolute;
+    right: 4%;
+    top: -12%;
+    width: 36%;
+    height: 78%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dragon-stone {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 0;
+}
+
+.dragon-text {
+    position: relative;
+    z-index: 1;
+    width: 70%;
+    padding: 12% 5% 8%;
+    color: #f5dfbd;
+    font-family: "Roboto Slab", serif;
+    font-size: clamp(8px, 0.75vw, 11px);
+    line-height: 1.2;
+    transform: translateY(45px);
+    text-shadow: 1px 1px 3px #24130e;
+}
+
+.dragon-text h3 {
+    font-family: "Ruslan Display", serif;
+    text-align: center;
+    font-size: clamp(13px, 1.2vw, 18px);
+    margin-bottom: 6px;
+    color: #ffe2ae;
+}
+
+.dragon-text p {
+    margin: 8px 0;
+}
+
+/* Шкала ярости */
+.dragon-rage {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 3%;
+    transform: translateX(-50%);
+    width: 42%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.rage-fire-icon,
+.rage-smoke-icon {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.rage-track {
+    flex: 1;
+    height: 18px;
+    background: rgba(35, 20, 20, 0.8);
+    border: 2px solid #d69a58;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rage-fill {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, #f7a12d, #e33b18);
+    border-radius: inherit;
+    transition: width 0.5s ease;
+}
+
+/* Кнопки выбора дыхания */
+.rage-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 55px;
+    height: 55px;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.rage-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.rage-button:hover {
+    transform: scale(1.15);
+}
+
+.rage-button.active {
+    filter: drop-shadow(0 0 10px #ffb347);
+    transform: scale(1.1);
+}
+/* ================================= */
+/* ФИНАЛЬНЫЙ БЛОК ШРЕКА              */
+/* ================================= */
+
+.shrek-final {
+    position: relative;
+    width: 100%;
+    height: 750px;
+    overflow: hidden;
+    background: #26351f;
+    cursor: pointer;
+    isolation: isolate;
+}
+
+/* Фон домика */
+.shrek-final-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+    /* Плавное растворение краёв */
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        black 48%,
+        rgba(0, 0, 0, 0.85) 68%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 48%,
+        rgba(0, 0, 0, 0.85) 68%,
+        transparent 100%
+    );
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Модель Шрека */
+.shrek-final-character {
+    position: absolute;
+    left: 18%;
+    bottom: 0;
+    width: 58%;
+    height: 92%;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+.shrek-final-character model-viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    pointer-events: none;
+}
+
+/* Реплика Шрека */
+.shrek-speech {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+    width: 80%;
+    z-index: 2;
+
+    font-family: 'Ruslan Display', serif;
+    font-size: clamp(20px, 2.5vw, 36px);
+    color: #fff;
+    text-align: center;
+    text-shadow:
+        2px 3px 5px #000,
+        0 0 12px rgba(0, 0, 0, 0.8);
+
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+/* Кнопка */
+.btn-about-me {
+    position: absolute;
+    right: 4%;
+    bottom: 4%;
+    z-index: 4;
+
+    display: inline-block;
+    padding: 16px 25px;
+
+    background:
+        linear-gradient(rgba(75, 43, 21, 0.15), rgba(30, 17, 9, 0.3)),
+        #79502f;
+
+    border: 3px solid #392419;
+    border-radius: 7px;
+
+    color: #f5dfbd;
+    font-family: 'Ruslan Display', serif;
+    font-size: clamp(12px, 1.2vw, 18px);
+    text-decoration: none;
+    text-align: center;
+
+    box-shadow:
+        0 5px 10px rgba(0, 0, 0, 0.5),
+        inset 0 0 8px rgba(255, 210, 140, 0.2);
+
+    transition: transform 0.25s ease, background 0.25s ease;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.btn-about-me:hover {
+    transform: translateY(-4px);
+    background-color: #96643a;
+}
+/* ================================= */
+/* АДАПТИВНОСТЬ ФИНАЛЬНОГО ШРЕКА     */
+/* ================================= */
+
+@media (max-width: 768px) {
+
+    .shrek-final {
+        height: 650px;
+    }
+
+    .shrek-final-character {
+        left: 5%;
+        width: 90%;
+        height: 82%;
+    }
+
+    .shrek-speech {
+        width: 92%;
+        bottom: 16%;
+        font-size: clamp(17px, 5vw, 25px);
+        line-height: 1.4;
+    }
+
+    .btn-about-me {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 3%;
+        width: max-content;
+        max-width: 90%;
+        padding: 13px 18px;
+        font-size: 14px;
+    }
+
+    .btn-about-me:hover {
+        transform: translateX(50%) translateY(-3px);
+    }
+}
+
+@media (max-width: 400px) {
+
+    .shrek-final {
+        height: 580px;
+        margin-top: 30px;
+    }
+
+    .shrek-final-character {
+        width: 100%;
+        left: 0;
+        height: 78%;
+    }
+
+    .shrek-speech {
+        bottom: 17%;
+        font-size: 16px;
+    }
+}
+
+/* Плавный переход к разделу кино */
+html {
+    scroll-behavior: smooth;
+}
+.btn-about-me img {
+    display: block;
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+}
+
+.btn-about-me:hover img {
+    transform: scale(1.05);
+    transition: transform 0.25s ease;
+}
+.shrek-final-bg {
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.4) 8%,
+        black 22%,
+        black 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.4) 8%,
+        black 22%,
+        black 100%
+    );
+}
+
+/* ==============================
+   БОЛОТНОЕ КИНО
+============================== */
+
+.cinema-section {
+    position: relative;
+    width: 100%;
+    height: 780px;
+    overflow: hidden;
+    background: #171b13;
+    isolation: isolate;
+}
+
+/* Фоновая картинка */
+
+.cinema-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        black 60%,
+        rgba(0, 0, 0, 0.8) 78%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 60%,
+        rgba(0, 0, 0, 0.8) 78%,
+        transparent 100%
+    );
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Видео на экране */
+
+.cinema-video {
+    position: absolute;
+    left: 24%;
+    top: 20%;
+    width: 57%;
+    height: 50%;
+    object-fit: fill;
+    z-index: 2;
+    display: none;
+    background: transparent;
+    opacity: 0.75;
+}
+
+/* Кнопка "Нажми, чтобы поржать" */
+
+.cinema-laugh-button {
+    position: absolute;
+    left: 52%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    width: 230px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    z-index: 3;
+    transition: transform 0.25s ease;
+}
+
+.cinema-laugh-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.cinema-laugh-button:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Киноплёнка */
+
+.cinema-film {
+    position: absolute;
+    left: 50%;
+    bottom: -2%;
+    transform: translateX(-50%);
+    width: 88%;
+    z-index: 4;
+    left: calc(50% - 10px);
+}
+
+.cinema-film-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* Прозрачные зоны поверх шести кадров */
+
+.cinema-frame {
+    position: absolute;
+    top: 15%;
+    height: 70%;
+    width: 16.6667%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.cinema-frame:nth-of-type(1) { left: 0%; }
+.cinema-frame:nth-of-type(2) { left: 16.6667%; }
+.cinema-frame:nth-of-type(3) { left: 33.3334%; }
+.cinema-frame:nth-of-type(4) { left: 50%; }
+.cinema-frame:nth-of-type(5) { left: 66.6667%; }
+.cinema-frame:nth-of-type(6) { left: 83.3334%; }
+
+.cinema-frame:hover {
+    background: rgba(255, 220, 150, 0.07);
+    outline: 1px solid rgba(255, 220, 150, 0.2);
+}
+
+/* Адаптация для планшетов и телефонов */
+
+@media (max-width: 768px) {
+    .cinema-section {
+        height: 600px;
+    }
+
+    .cinema-video {
+        left: 18%;
+        top: 14%;
+        width: 64%;
+        height: 43%;
+    }
+
+    .cinema-laugh-button {
+        width: 180px;
+    }
+
+    .cinema-film {
+        width: 96%;
+        bottom: 4%;
+        left: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 480px) {
+    .cinema-section {
+        height: 810px;
+        padding-top: 30px;
+        box-sizing: border-box;
+    }
+
+    .cinema-video {
+        left: 15%;
+        top: 15%;
+        width: 70%;
+        height: 40%;
+    }
+
+    .cinema-laugh-button {
+        width: 145px;
+    }
+
+    .cinema-film {
+        width: 100%;
+        bottom: 5%;
+        left: calc(50% - 10px);
+    }
+}
+.cinema-section {
+    margin-top: 40px;
+}
+.cinema-pause-button {
+    display: none;
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 68%;
+    transform: translateX(-50%);
+    padding: 8px 18px;
+    background: rgba(45, 30, 18, 0.85);
+    border: 2px solid #c69a5d;
+    border-radius: 6px;
+    color: #f5dfbd;
+    font-family: "Ruslan Display", serif;
+    cursor: pointer;
+}
+
+.cinema-pause-button:hover {
+    background: rgba(90, 55, 25, 0.95);
+}
+/* ЗАГОЛОВОК ОБРАТНОЙ СВЯЗИ */
+
+.feedback-section {
+    position: relative;
+    width: 100%;
+    min-height: 700px;
+    padding-top: 60px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #26351f;
+}
+
+.feedback-title {
+    margin: 0;
+    font-family: "Ruslan Display", serif;
+    font-size: clamp(24px, 3vw, 42px);
+    color: #f5dfbd;
+    text-shadow: 3px 3px 5px #000;
+}
+
+/* СВИТОК ОБРАТНОЙ СВЯЗИ */
+
+.feedback-scroll {
+    position: relative;
+    width: 48%;
+    max-width: 650px;
+    min-width: 320px;
+    margin-left: 55%;
+    margin-top: 40px;
+}
+
+.feedback-scroll-bg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.feedback-form {
+    position: absolute;
+    top: 16%;
+    left: 17%;
+    width: 66%;
+    height: 68%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    box-sizing: border-box;
+    font-family: "Roboto Slab", serif;
+    color: #49301e;
+}
+
+.feedback-form label {
+    font-size: clamp(11px, 1vw, 15px);
+    font-weight: bold;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+    min-height: 55px;
+    height: 55px;
+    resize: none;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+    border-color: #58391f;
+    background: rgba(255, 250, 230, 0.9);
+}
+
+.feedback-form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.feedback-submit {
+    align-self: center;
+    margin-top: 8px;
+    padding: 10px 16px;
+    border: 2px solid #49301e;
+    border-radius: 5px;
+    background: #79502f;
+    color: #f5dfbd;
+    font-family: "Ruslan Display", serif;
+    font-size: clamp(10px, 1vw, 15px);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.feedback-submit:hover {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    .feedback-scroll {
+        width: 85%;
+        min-width: 0;
+        margin: 35px auto 0;
+    }
+
+    .feedback-form {
+        gap: 6px;
+    }
+
+    .feedback-form textarea {
+        min-height: 60px;
+    }
+}
+.feedback-form textarea {
+    height: 75px !important;
+    min-height: 75px !important;
+    max-height: 75px !important;
+    resize: none;
+}
+.feedback-form {
+    top: 10% !important;
+    height: 78% !important;
+    gap: 4px !important;
+}
+
+.feedback-form label {
+    font-size: 11px !important;
+    margin: 0;
+}
+
+.feedback-form input {
+    height: 27px !important;
+    padding: 4px 7px !important;
+}
+
+.feedback-form textarea {
+    height: 65px !important;
+    min-height: 65px !important;
+    max-height: 65px !important;
+}
+.feedback-form {
+    gap: 3px !important;
+}
+
+.feedback-form label {
+    font-size: 10px !important;
+}
+
+.feedback-form input {
+    height: 23px !important;
+    padding: 3px 6px !important;
+    font-size: 10px !important;
+}
+
+.feedback-form textarea {
+    height: 45px !important;
+    min-height: 45px !important;
+    max-height: 45px !important;
+    padding: 4px 6px !important;
+    font-size: 10px !important;
+}
+
+.feedback-submit {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+    margin-top: 3px !important;
+}
+.feedback-form label {
+    font-size: 13px !important;
+    font-weight: bold;
+}
+.feedback-form textarea {
+    height: 35px !important;
+    min-height: 35px !important;
+    max-height: 35px !important;
+}
+.feedback-form input {
+    height: 23px !important;
+    padding: 3px 6px !important;
+}
+
+.feedback-form textarea {
+    height: 65px !important;
+    min-height: 65px !important;
+    max-height: 65px !important;
+}
+.feedback-form #visitorName {
+    flex: 0 0 16px !important;
+    height: 16px !important;
+    min-height: 16px !important;
+    max-height: 16px !important;
+    padding: 1px 5px !important;
+    box-sizing: border-box !important;
+}
+.shrek-mailbox {
+    position: absolute;
+    left: 5%;
+    bottom: 0;
+    width: 38%;
+    max-width: 450px;
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
+}
+/* ФУТЕР */
+
+.site-footer {
+    width: 100%;
+    margin: 0;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #26351f;
+    border-top: 2px solid #665034;
+    color: #d9c49b;
+    font-family: "Roboto Slab", serif;
+}
+
+.footer-title {
+    font-family: "Ruslan Display", serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.site-footer p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.footer-warning {
+    color: #b69a65;
+    font-family: "Ruslan Display", serif;
+    letter-spacing: 1px;
 }

@@ -346,10 +346,11 @@ if (donkeyModel) {
     });
 }
 // ==============================
-// ПЕРЕКЛЮЧАТЕЛЬ ОБЛИКА ФИОНЫ
+// ПЕРЕКЛЮЧАТЕЛЬ ОБЛИКА ФИОНЫ (3D)
 // ==============================
 
-const fionaImage = document.querySelector('#fionaImage');
+const fionaHumanModel = document.querySelector('#fionaHumanModel');
+const fionaOgressModel = document.querySelector('#fionaOgressModel');
 const switchThumb = document.querySelector('#switchThumb');
 const switchTrack = document.querySelector('#switchTrack');
 const humanBtn = document.querySelector('#humanBtn');
@@ -378,32 +379,305 @@ const fionaTexts = {
 };
 
 function setFionaForm(form) {
-    if (!fionaImage) return;
+    if (!fionaHumanModel || !fionaOgressModel) return;
 
     if (form === 'ogress') {
-        fionaImage.src = 'images/fiona-ogress.png';
+        fionaHumanModel.classList.add('fiona-hidden');
+        fionaOgressModel.classList.remove('fiona-hidden');
+
         switchThumb.classList.add('ogress-active');
         ogressBtn.classList.add('active');
         humanBtn.classList.remove('active');
-        if (fionaTextContainer) fionaTextContainer.innerHTML = fionaTexts.ogress;
+
+        if (fionaTextContainer) {
+            fionaTextContainer.innerHTML = fionaTexts.ogress;
+        }
     } else {
-        fionaImage.src = 'images/fiona-human.png';
+        fionaOgressModel.classList.add('fiona-hidden');
+        fionaHumanModel.classList.remove('fiona-hidden');
+
         switchThumb.classList.remove('ogress-active');
         humanBtn.classList.add('active');
         ogressBtn.classList.remove('active');
-        if (fionaTextContainer) fionaTextContainer.innerHTML = fionaTexts.human;
+
+        if (fionaTextContainer) {
+            fionaTextContainer.innerHTML = fionaTexts.human;
+        }
     }
 }
 
 if (humanBtn && ogressBtn && switchTrack) {
-    humanBtn.addEventListener('click', () => setFionaForm('human'));
-    ogressBtn.addEventListener('click', () => setFionaForm('ogress'));
-    
+
+    humanBtn.addEventListener('click', () => {
+        setFionaForm('human');
+    });
+
+    ogressBtn.addEventListener('click', () => {
+        setFionaForm('ogress');
+    });
+
     switchTrack.addEventListener('click', () => {
+
         if (switchThumb.classList.contains('ogress-active')) {
             setFionaForm('human');
         } else {
             setFionaForm('ogress');
+        }
+
+    });
+}
+// ==============================
+// ПЕРЕКЛЮЧЕНИЕ ОБРАЗОВ КОТА
+// ==============================
+
+const pussImage = document.querySelector('#pussImage');
+const pussQuote = document.querySelector('#pussQuote');
+
+const pussButtons = {
+    sword: document.querySelector('#pussSword'),
+    hat: document.querySelector('#pussHat'),
+    guitar: document.querySelector('#pussGuitar'),
+    claws: document.querySelector('#pussClaws')
+};
+
+const pussLooks = {
+    sword: {
+        image: 'images/puss-sword.png',
+        quote: 'ШПАГА В МОИХ ЛАПАХ — И ПОБЕДА УЖЕ БЛИЗКО!'
+    },
+
+    hat: {
+        image: 'images/puss-hat.png',
+        quote: 'Я НЕ КОТ. Я ЛЕГЕНДА!'
+    },
+
+    guitar: {
+        image: 'images/puss-guitar.png',
+        quote: 'МУЗЫКА — МОЁ ВТОРОЕ ПРЕДНАЗНАЧЕНИЕ!'
+    },
+
+    claws: {
+        image: 'images/puss-claws.png',
+        quote: 'НЕ ЗАСТАВЛЯЙ МЕНЯ ПОКАЗЫВАТЬ КОГТИ!'
+    }
+};
+
+function changePussLook(look) {
+    if (!pussImage || !pussQuote) return;
+
+    const selected = pussLooks[look];
+
+    if (!selected) return;
+
+    pussImage.classList.add('changing');
+
+    setTimeout(() => {
+        pussImage.src = selected.image;
+        pussQuote.textContent = selected.quote;
+
+        pussImage.classList.remove('changing');
+    }, 250);
+
+    Object.entries(pussButtons).forEach(([name, button]) => {
+        if (button) {
+            button.classList.toggle('active', name === look);
+        }
+    });
+}
+
+Object.entries(pussButtons).forEach(([look, button]) => {
+    if (button) {
+        button.addEventListener('click', () => {
+            changePussLook(look);
+        });
+    }
+});
+// ==============================
+// ДЫХАНИЕ ДРАКОНИХИ
+// ==============================
+
+const dragonSmoke = document.querySelector('#dragonSmoke');
+const dragonFlame = document.querySelector('#dragonFlame');
+
+const dragonFireButton = document.querySelector('#dragonFireButton');
+const dragonSmokeButton = document.querySelector('#dragonSmokeButton');
+
+const dragonRageFill = document.querySelector('#dragonRageFill');
+
+function changeDragonBreath(type) {
+    if (!dragonSmoke || !dragonFlame) return;
+
+    const isFire = type === 'fire';
+
+    dragonSmoke.style.opacity = isFire ? '0' : '1';
+    dragonFlame.style.opacity = isFire ? '1' : '0';
+
+    dragonFireButton.classList.toggle('active', isFire);
+    dragonSmokeButton.classList.toggle('active', !isFire);
+
+    if (dragonRageFill) {
+        dragonRageFill.style.width = isFire ? '100%' : '20%';
+    }
+}
+
+if (dragonFireButton) {
+    dragonFireButton.addEventListener('click', () => {
+        changeDragonBreath('fire');
+    });
+}
+
+if (dragonSmokeButton) {
+    dragonSmokeButton.addEventListener('click', () => {
+        changeDragonBreath('smoke');
+    });
+}
+
+// Начальное состояние — розовый дым
+dragonSmoke.style.opacity = '0';
+dragonFlame.style.opacity = '0';
+
+dragonFireButton.classList.remove('active');
+dragonSmokeButton.classList.remove('active');
+
+if (dragonRageFill) {
+    dragonRageFill.style.width = '0%';
+}
+// ==============================
+// ФИНАЛЬНЫЙ БЛОК ШРЕКА
+// ==============================
+
+const shrekFinal = document.querySelector('#shrekFinal');
+const shrekSpeech = document.querySelector('#shrekSpeech');
+
+const shrekFinalPhrases = [
+    'НУ ЧТО, ОЗНАКОМИЛИСЬ С ЭТИМИ ОСТОЛОПАМИ?',
+    'ОНИ ТУТ ТАК, МИМО ПРОХОДИЛИ.',
+    'А ГЛАВНЫЙ ТО ТУТ — Я!'
+];
+
+let shrekPhraseIndex = 0;
+
+if (shrekFinal && shrekSpeech) {
+    shrekFinal.addEventListener('click', (event) => {
+
+        // Кнопка перехода не переключает реплики
+        if (event.target.closest('.btn-about-me')) return;
+
+        shrekPhraseIndex =
+            (shrekPhraseIndex + 1) % shrekFinalPhrases.length;
+
+        shrekSpeech.style.opacity = '0';
+
+        setTimeout(() => {
+            shrekSpeech.textContent =
+                shrekFinalPhrases[shrekPhraseIndex];
+
+            shrekSpeech.style.opacity = '1';
+        }, 250);
+    });
+}
+
+/* ==============================
+   БОЛОТНОЕ КИНО
+============================== */
+
+// Пути к шести видео.
+// Позже заменишь названия на свои.
+
+const cinemaVideos = [
+    'videos/video1.mp4',
+    'videos/video2.mp4',
+    'videos/video3.mp4',
+    'videos/video4.mp4',
+    'videos/video5.mp4',
+    'videos/video6.mp4'
+];
+
+const cinemaPauseButton = document.querySelector('#cinemaPauseButton');
+const cinemaVideo = document.querySelector('#cinemaVideo');
+const cinemaLaughButton = document.querySelector('#cinemaLaughButton');
+const cinemaFrames = document.querySelectorAll('.cinema-frame');
+
+// Запуск выбранного видео
+
+function playCinemaVideo(index) {
+    if (!cinemaVideo || !cinemaLaughButton) return;
+
+    const videoPath = cinemaVideos[index];
+
+    if (!videoPath) return;
+
+    // Скрываем кнопку
+    cinemaLaughButton.style.display = 'none';
+
+    // Показываем видео
+    cinemaVideo.style.display = 'block';
+    cinemaPauseButton.style.display = 'block';
+    cinemaPauseButton.textContent = 'ПАУЗА';
+
+    // Загружаем выбранный файл
+    cinemaVideo.src = videoPath;
+    cinemaVideo.load();
+
+    // Запускаем воспроизведение
+    const playPromise = cinemaVideo.play();
+
+    if (playPromise !== undefined) {
+        playPromise.catch(error => {
+            console.error('Не удалось запустить видео:', error);
+            resetCinema();
+        });
+    }
+}
+
+// Возвращение к кнопке после окончания видео
+
+function resetCinema() {
+    if (!cinemaVideo || !cinemaLaughButton) return;
+
+    cinemaVideo.pause();
+    cinemaVideo.removeAttribute('src');
+    cinemaVideo.load();
+
+    cinemaVideo.style.display = 'none';
+    cinemaLaughButton.style.display = 'block';
+    cinemaPauseButton.style.display = 'none';
+}
+
+// Клик по центральной кнопке — случайное видео
+
+if (cinemaLaughButton) {
+    cinemaLaughButton.addEventListener('click', () => {
+        const randomIndex = Math.floor(
+            Math.random() * cinemaVideos.length
+        );
+
+        playCinemaVideo(randomIndex);
+    });
+}
+
+// Клик по кадрам киноплёнки
+
+cinemaFrames.forEach(frame => {
+    frame.addEventListener('click', () => {
+        const videoIndex = Number(frame.dataset.video);
+        playCinemaVideo(videoIndex);
+    });
+});
+
+// Видео закончилось — возвращаем кнопку
+
+if (cinemaVideo) {
+    cinemaVideo.addEventListener('ended', resetCinema);
+}
+if (cinemaPauseButton && cinemaVideo) {
+    cinemaPauseButton.addEventListener('click', () => {
+        if (cinemaVideo.paused) {
+            cinemaVideo.play();
+            cinemaPauseButton.textContent = 'ПАУЗА';
+        } else {
+            cinemaVideo.pause();
+            cinemaPauseButton.textContent = 'ПРОДОЛЖИТЬ';
         }
     });
 }

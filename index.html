@@ -316,10 +316,34 @@
     <!-- ФИОНА (Второй обитатель) -->
     <!-- ======================== -->
     <div class="fiona-section">
+        <!-- Летающие светлячки вокруг Фионы -->
+        <div class="fiona-fireflies">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
         
-        <!-- Персонаж -->
-        <div class="fiona-character">
-            <img src="images/fiona-human.png" alt="Фиона" id="fionaImage">
+                <!-- Персонаж -->
+                <div class="fiona-character">
+            <model-viewer
+                id="fionaHumanModel"
+                src="images/fiona-human.glb"
+                alt="Фиона человек"
+                interaction-prompt="none">
+            </model-viewer>
+
+            <model-viewer
+                id="fionaOgressModel"
+                src="images/fiona-ogress.glb"
+                alt="Фиона огр"
+                interaction-prompt="none"
+                class="fiona-hidden">
+            </model-viewer>
         </div>
 
         <!-- Пергамент с текстом -->
@@ -365,24 +389,308 @@
     <!-- ======================== -->
     <!-- КОНЕЦ БЛОКА ФИОНЫ        -->
     <!-- ======================== -->
+
+        <!-- ======================== -->
+        <!-- КОТ В САПОГАХ            -->
+        <!-- ======================== -->
+        <div class="puss-section">
+
+            <!-- Фон с крышами -->
+            <img
+                src="images/puss-terrace.png"
+                alt="Крыши сказочного города"
+                class="puss-bg"
+            >
+
+            <!-- Сцена Кота -->
+            <div class="puss-scene">
+
+                <!-- Пергамент с досье -->
+                <div class="puss-scroll">
+                    <img
+                        src="images/scroll.png"
+                        alt="Пергамент"
+                        class="scroll-bg-img"
+                    >
+
+                    <div class="scroll-text puss-text">
+                        <h3>КОТ В САПОГАХ</h3>
+                        <p><strong>Имя:</strong> Кот в сапогах</p>
+                        <p><strong>Вид:</strong> Говорящий кот</p>
+                        <p><strong>Характер:</strong> Хитрый, храбрый, обаятельный</p>
+                        <p><strong>Особые приметы:</strong> Большие глаза и шпагa</p>
+                        <p><strong>Любит:</strong> Приключения и внимание</p>
+
+                        <div class="puss-quote" id="pussQuote">
+                            Я НЕ КОТ. Я ЛЕГЕНДА!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Изображение Кота -->
+                <div class="puss-character">
+                    <img
+                        src="images/puss-hat.png"
+                        alt="Кот в сапогах"
+                        id="pussImage"
+                    >
+                </div>
+
+            </div>
+
+            <!-- Медальоны с интерактивными предметами -->
+            <div class="puss-medallions">
+
+                <button class="puss-medallion" id="pussSword">
+                    <img src="images/puss-sword.png" alt="Шпага">
+                </button>
+
+                <button class="puss-medallion" id="pussHat">
+                    <img src="images/puss-hat.png" alt="Шляпа">
+                    <button class="puss-medallion active" id="pussHat"></button>
+                </button>
+
+                <button class="puss-medallion" id="pussGuitar">
+                    <img src="images/puss-guitar.png" alt="Гитара">
+                </button>
+
+                <button class="puss-medallion" id="pussClaws">
+                    <img src="images/puss-claws.png" alt="Когти">
+                </button>
+
+            </div>
+
+        </div>
+        <!-- КОНЕЦ БЛОКА КОТА -->
+                 <!-- ======================== -->
+        <!-- ДРАКОНИХА                -->
+        <!-- ======================== -->
+
+        <div class="dragon-section">
+
+            <!-- Фон пещеры и замка -->
+            <img
+                src="images/dragon-bg.png"
+                alt="Пещера драконихи"
+                class="dragon-bg"
+            >
+
+            <!-- Основная сцена -->
+            <div class="dragon-scene">
+
+                <!-- Дракониха -->
+                <div class="dragon-character">
+                    <img
+                        src="images/dragon.png"
+                        alt="Дракониха"
+                    >
+                </div>
+
+                <!-- Розовый дым в форме сердца -->
+                <div class="dragon-breath">
+
+                <img
+                    src="images/dragon-heart-smoke.gif"
+                    alt="Магический дым"
+                    class="dragon-breath-effect dragon-smoke"
+                    id="dragonSmoke"
+                >
+
+                <img
+                    src="images/dragon-fire.gif"
+                    alt="Огненное дыхание"
+                    class="dragon-breath-effect dragon-flame"
+                    id="dragonFlame"
+                >
+
+            </div>
+
+                <!-- Каменное досье -->
+                <div class="dragon-dossier">
+                    <img
+                        src="images/dragon-stone.png"
+                        alt="Каменное досье"
+                        class="dragon-stone"
+                    >
+
+                    <div class="dragon-text">
+                        <h3>ДРАКОНИХА</h3>
+                        <p><strong>Имя:</strong> Дракониха</p>
+                        <p><strong>Вид:</strong> Дракон</p>
+                        <p><strong>Характер:</strong> Гордая, вспыльчивая</p>
+                        <p><strong>Особенность:</strong> Огненное дыхание</p>
+                        <p><strong>Любит:</strong> Осла и семью</p>
+                    </div>
+                </div>
+
+            </div>
+
+                        <div class="dragon-rage">
+
+                <button class="rage-button active" id="dragonFireButton" type="button">
+                    <img src="images/fire-icon.png" alt="Огонь">
+                </button>
+
+                <div class="rage-track">
+                    <div class="rage-fill" id="dragonRageFill"></div>
+                </div>
+
+                <button class="rage-button" id="dragonSmokeButton" type="button">
+                    <img src="images/smoke-icon.png" alt="Дым">
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- КОНЕЦ БЛОКА ДРАКОНИХИ -->
+                 <!-- ======================== -->
+        <!-- ФИНАЛЬНЫЙ БЛОК ШРЕКА     -->
+        <!-- ======================== -->
+
+        <div class="shrek-final" id="shrekFinal">
+
+            <!-- Фон домика на болоте -->
+            <img
+                src="images/shrek-final-bg.jpg"
+                alt="Домик Шрека на болоте"
+                class="shrek-final-bg"
+            >
+
+            <!-- 3D-модель Шрека -->
+            <div class="shrek-final-character">
+                <model-viewer
+                    id="shrekFinalModel"
+                    src="images/Shrek.glb"
+                    alt="Шрек"
+                    orientation="0deg 0deg 180deg"
+                    shadow-intensity="1"
+                    interaction-prompt="none"
+                    disable-zoom
+                    style="width: 100%; height: 100%;"
+                ></model-viewer>
+            </div>
+
+            <!-- Реплика Шрека -->
+            <div class="shrek-speech" id="shrekSpeech">
+                НУ ЧТО, ОЗНАКОМИЛИСЬ С ЭТИМИ ОСТОЛОПАМИ?
+            </div>
+
+            <!-- Кнопка перехода к кино -->
+            <a href="#cinema" class="btn-about-me">
+                <img src="images/shrek-about-button.png" alt="Побольше обо мне">
+            </a>
+
+        </div>
+
+        <!-- КОНЕЦ ФИНАЛЬНОГО БЛОКА ШРЕКА -->
+
+
     </section>
         
 
 
         <!-- БОЛОТНОЕ КИНО -->
-        <section class="section" id="cinema">
+        
+<section class="cinema-section" id="cinema">
 
-            <h2>БОЛОТНОЕ КИНО</h2>
+    <!-- Фон с домиком и экраном -->
+    <img
+        src="images/cinema-bg.jpg"
+        alt="Болотный кинотеатр"
+        class="cinema-bg"
+    >
 
-        </section>
+    <!-- Видео на ткани экрана -->
+    <video id="cinemaVideo" class="cinema-video" playsinline></video>
+
+    <button id="cinemaPauseButton" class="cinema-pause-button" type="button">
+        ПАУЗА
+    </button>
+
+    <!-- Центральная кнопка -->
+    <button class="cinema-laugh-button" id="cinemaLaughButton" type="button">
+        <img src="images/btn-laugh.png" alt="Нажми, чтобы поржать">
+    </button>
+
+    <!-- Киноплёнка внизу -->
+    <div class="cinema-film">
+        <img
+            src="images/film-strip.png"
+            alt="Киноплёнка с кадрами"
+            class="cinema-film-image"
+        >
+
+        <!-- Шесть прозрачных зон -->
+        <button class="cinema-frame" data-video="0" aria-label="Первый фильм"></button>
+        <button class="cinema-frame" data-video="1" aria-label="Второй фильм"></button>
+        <button class="cinema-frame" data-video="2" aria-label="Третий фильм"></button>
+        <button class="cinema-frame" data-video="3" aria-label="Четвёртый фильм"></button>
+        <button class="cinema-frame" data-video="4" aria-label="Пятый фильм"></button>
+        <button class="cinema-frame" data-video="5" aria-label="Шестой фильм"></button>
+    </div>
+
+</section>
 
 
-        <!-- ПОСЛАНИЕ ШРЕКУ -->
-        <section class="section" id="message">
 
-            <h2>ПОЧТА ШРЕКА</h2>
+        <!-- ОБРАТНАЯ СВЯЗЬ -->
+<section class="feedback-section" id="feedback">
 
-        </section>
+    <h2 class="feedback-title">
+        ЕСТЬ ЧТО СКАЗАТЬ ХОЗЯИНУ БОЛОТА?
+    </h2>
+
+    <div class="feedback-scroll">
+
+        <img
+            src="images/old-scroll.png"
+            alt="Старый свиток"
+            class="feedback-scroll-bg"
+        >
+
+        <form
+            class="feedback-form"
+            action="https://formsubmit.co/filmsgacha097@gmail.com"
+            method="POST"
+        >
+
+            <input type="hidden" name="_subject" value="Письмо хозяину болота">
+            <input type="text" name="_honey" style="display:none">
+
+            <label for="visitorName">Как тебя зовут?</label>
+            <input type="text" id="visitorName" name="name"
+                   placeholder="Твоё имя..." required>
+
+            <label for="visitorEmail">Твоя почта</label>
+            <input type="email" id="visitorEmail" name="email"
+                   placeholder="Твой email..." required>
+
+            <label for="visitorMessage">Что хочешь сказать Шреку?</label>
+            <textarea id="visitorMessage" name="message"
+                      placeholder="Пиши, только болото не ругай..."
+                      required></textarea>
+
+            <button type="submit" class="feedback-submit">
+                ОТПРАВИТЬ ПИСЬМО
+            </button>
+
+        </form>
+    </div>
+    <img
+        src="images/shrek-mailbox.png"
+        alt="Почтовый ящик Шрека"
+        class="shrek-mailbox"
+    >
+
+</section>
+
+    <!-- ФУТЕР -->
+    <footer class="site-footer">
+        <div class="footer-title">БОЛОТО ШРЕКА</div>
+        <p>© 2026. Моё болото — мои правила.</p>
+        <p class="footer-warning">ПОСТОРОННИМ ВХОД ВОСПРЕЩЁН!</p>
+    </footer>
 
     </main>
 
