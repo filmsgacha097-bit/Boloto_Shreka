@@ -681,3 +681,31 @@ if (cinemaPauseButton && cinemaVideo) {
         }
     });
 }
+// ==============================
+// МОБИЛЬНОЕ БУРГЕР-МЕНЮ
+// ==============================
+
+const menuToggle = document.querySelector('#menuToggle');
+const navigation = document.querySelector('.navigation');
+
+if (menuToggle && navigation) {
+
+    menuToggle.addEventListener('click', () => {
+
+        const isOpen = navigation.classList.toggle('menu-open');
+
+        menuToggle.textContent = isOpen ? '✕' : '☰';
+        menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navigation.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', () => {
+            navigation.classList.remove('menu-open');
+            menuToggle.textContent = '☰';
+            menuToggle.setAttribute('aria-expanded', 'false');
+        });
+
+    });
+
+}
